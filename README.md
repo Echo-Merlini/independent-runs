@@ -8,5 +8,6 @@ Each run lives in its own dated folder, pinned to the exact commits it read, wit
 |---|---|
 | [`runs/2026-12-07-erc8547-binding-authority-candidates`](runs/2026-12-07-erc8547-binding-authority-candidates) | ERC-8547 × ERC-8373: how a `postQuantum.binding` decides authority (activation, transfer, re-binding), re-pinned to f8eb9bd with all four open questions resolved by the author; plus an independent check of the `pq-leaf-v2` vector. 17 cases, 8 authority mutants, 9 leaf mutants. |
 | [`runs/2026-12-07-erc8547-pavlo-phase4-corpus-check`](runs/2026-12-07-erc8547-pavlo-phase4-corpus-check) | Coverage check of pipavlo82's ERC-8547 Phase 4 authority oracle @0c054d7: what its 18/18 can fail. Two mutants survive (anchor-time and current authority are never compared); the fixtures have no owner history; 6 of 18 declared ids are executed. Values agree with ours wherever both test the same shape. |
+| [`runs/2026-12-07-erc8373-companion-nostr-vector`](runs/2026-12-07-erc8373-companion-nostr-vector) | ERC-8373 (ethereum/ERCs#2332): one real companion over a Nostr event id, signed by the in-force ML-DSA-65 key of a published, testnet-anchored agent binding. 11 checks offline, 4 negatives, 5 vector mutants caught. |
 
 License: CC0-1.0.

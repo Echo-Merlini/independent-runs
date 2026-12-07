@@ -1,0 +1,12 @@
+ok   event id recomputes to message_hex
+ok   binding content-address = sha256(JCS(statement))
+ok   statement pq_pubkey = public_key_hex
+ok   statement algorithm = ML-DSA-65
+ok   anchor leaf = content-address
+ok   Merkle proof folds to root
+ok   valid: pure, empty context, raw bytes
+ok   negative: message as hex text
+ok   negative: context "ERC-8373"
+ok   negative: retired key_epoch 0
+ok   negative: one flipped signature byte
+all 11 checks pass
