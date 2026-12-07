@@ -1,0 +1,405 @@
+{
+ "schema": "erc8547-binding-authority-candidates/0",
+ "status": "CANDIDATE, unfrozen: expected values are hand-derived from the texts below and stay open until the author agrees or the open questions are resolved",
+ "sources": {
+  "erc8547": "ethereum/ERCs PR 2319 @ 3fc75c775444098811da0618addddb037dcf8e82, ERCS/erc-8547.md",
+  "erc8373": "ethereum/ERCs master @ 82c49657, ERCS/erc-8373.md, profile pq_key_binding.v2"
+ },
+ "conventions": [
+  "Times are block timestamps in Unix seconds. An action's position and anchoredAt(day) are compared with ERC-8373 boundaries through the timestamp of the block they are in (OQ3).",
+  "binding.anchor is the timestamp of the block the binding was anchored in (8547 binding.block); binding.activated_at is the ERC-8373 member; B = max(anchor, activated_at) (8373 L181).",
+  "owners is the identity's ownership history: [time, owner], from registration; the owner-at-binding check reads it at binding.anchor (8547 L79-82).",
+  "Only the result fields named in expected are pinned; currentAuthority is decided by the current registration file alone (8547 L193) and is pinned where it shows that the binding does not decide it."
+ ],
+ "cases": [
+  {
+   "id": "act-before-activation",
+   "group": "activation-after-anchor",
+   "input": {
+    "key": "K",
+    "registration_key": "K",
+    "binding": {
+     "key": "K",
+     "anchor": 1000,
+     "activated_at": 2000,
+     "anchored_by": "A"
+    },
+    "owners": [
+     [
+      0,
+      "A"
+     ]
+    ],
+    "action_time": 1500
+   },
+   "expected": {
+    "actionTimeAuthority": "false"
+   },
+   "derivation": "Owner at anchor is A = binder (L81). Authority starts at B = max(1000, 2000) = 2000 (L82; 8373 L181). The governing, non-rewritable history shows K not yet in force at 1500, so the key was not the agent's key then: false, not true, not unknown."
+  },
+  {
+   "id": "act-at-activation",
+   "group": "activation-after-anchor",
+   "input": {
+    "key": "K",
+    "registration_key": "K",
+    "binding": {
+     "key": "K",
+     "anchor": 1000,
+     "activated_at": 2000,
+     "anchored_by": "A"
+    },
+    "owners": [
+     [
+      0,
+      "A"
+     ]
+    ],
+    "action_time": 2000
+   },
+   "expected": {
+    "actionTimeAuthority": "true"
+   },
+   "derivation": "in_force is half-open with activation inclusive (8373 L191): t == B is in force."
+  },
+  {
+   "id": "act-after-activation",
+   "group": "activation-after-anchor",
+   "input": {
+    "key": "K",
+    "registration_key": "K",
+    "binding": {
+     "key": "K",
+     "anchor": 1000,
+     "activated_at": 2000,
+     "anchored_by": "A"
+    },
+    "owners": [
+     [
+      0,
+      "A"
+     ]
+    ],
+    "action_time": 2500
+   },
+   "expected": {
+    "actionTimeAuthority": "true"
+   },
+   "derivation": "t >= B, no revocation, no transfer."
+  },
+  {
+   "id": "anchor-before-activation",
+   "group": "activation-after-anchor",
+   "input": {
+    "key": "K",
+    "registration_key": "K",
+    "binding": {
+     "key": "K",
+     "anchor": 1000,
+     "activated_at": 2000,
+     "anchored_by": "A"
+    },
+    "owners": [
+     [
+      0,
+      "A"
+     ]
+    ],
+    "action_time": 2000,
+    "anchored_at": 1800
+   },
+   "expected": {
+    "anchorTimeAuthority": "false"
+   },
+   "derivation": "Anchor-time authority is the key history at anchoredAt(day) (L194): at 1800 K is not yet in force."
+  },
+  {
+   "id": "anchor-after-activation",
+   "group": "activation-after-anchor",
+   "input": {
+    "key": "K",
+    "registration_key": "K",
+    "binding": {
+     "key": "K",
+     "anchor": 1000,
+     "activated_at": 2000,
+     "anchored_by": "A"
+    },
+    "owners": [
+     [
+      0,
+      "A"
+     ]
+    ],
+    "action_time": 2000,
+    "anchored_at": 2100
+   },
+   "expected": {
+    "anchorTimeAuthority": "true"
+   },
+   "derivation": "At 2100 K is in force and A still owns the identity."
+  },
+  {
+   "id": "control-no-activated-at",
+   "group": "activation-after-anchor",
+   "input": {
+    "key": "K",
+    "registration_key": "K",
+    "binding": {
+     "key": "K",
+     "anchor": 1000,
+     "activated_at": null,
+     "anchored_by": "A"
+    },
+    "owners": [
+     [
+      0,
+      "A"
+     ]
+    ],
+    "action_time": 1500
+   },
+   "expected": {
+    "actionTimeAuthority": "true"
+   },
+   "derivation": "Control: without activated_at, B = anchor = 1000, so the same action at 1500 is in force. Isolates activated_at as what makes act-before-activation false."
+  },
+  {
+   "id": "binder-not-owner",
+   "group": "owner-at-binding",
+   "input": {
+    "key": "K",
+    "registration_key": "K",
+    "binding": {
+     "key": "K",
+     "anchor": 1000,
+     "activated_at": null,
+     "anchored_by": "X"
+    },
+    "owners": [
+     [
+      0,
+      "A"
+     ],
+     [
+      1200,
+      "X"
+     ]
+    ],
+    "action_time": 1500
+   },
+   "expected": {
+    "actionTimeAuthority": "unknown"
+   },
+   "derivation": "X anchors a binding of K at 1000 while A owns the identity, then X acquires it at 1200. At 1500 X is the owner, so under owner-at-the-time alone the binding would govern. But the binding's classical key MUST be the identity's owner at binding.block (L79-81), and at 1000 that is A, so this binding never counts for the agent; only the file remains: unknown (L101-103). X has to anchor a new binding after acquiring the identity."
+  },
+  {
+   "id": "transfer-pre-activation-before-transfer",
+   "group": "transfer-between-binding-and-activation",
+   "input": {
+    "key": "K",
+    "registration_key": "K",
+    "binding": {
+     "key": "K",
+     "anchor": 1000,
+     "activated_at": 2000,
+     "anchored_by": "A"
+    },
+    "owners": [
+     [
+      0,
+      "A"
+     ],
+     [
+      1500,
+      "C"
+     ]
+    ],
+    "action_time": 1200
+   },
+   "expected": {
+    "actionTimeAuthority": "false"
+   },
+   "derivation": "Owner-at-binding check passes (A at 1000). At 1200 A still owns it, so the binding governs, and it shows K not yet in force (B = 2000): false."
+  },
+  {
+   "id": "transfer-pre-activation-after-transfer",
+   "group": "transfer-between-binding-and-activation",
+   "input": {
+    "key": "K",
+    "registration_key": "K",
+    "binding": {
+     "key": "K",
+     "anchor": 1000,
+     "activated_at": 2000,
+     "anchored_by": "A"
+    },
+    "owners": [
+     [
+      0,
+      "A"
+     ],
+     [
+      1500,
+      "C"
+     ]
+    ],
+    "action_time": 2500
+   },
+   "expected": {
+    "actionTimeAuthority": "unknown",
+    "currentAuthority": "true"
+   },
+   "derivation": "After the transfer at 1500 the binding no longer governs the agent (L85), so it never governs at any time >= B. C has published no binding, so the only remaining source is the registration file, which establishes current authority only (L101-103): action-time is unknown. currentAuthority is true from the file (L193) even though no binding ever gave K authority over C's agent. See OQ1."
+  },
+  {
+   "id": "transfer-pre-activation-new-owner-key",
+   "group": "transfer-between-binding-and-activation",
+   "input": {
+    "key": "K",
+    "registration_key": "K2",
+    "binding": {
+     "key": "K",
+     "anchor": 1000,
+     "activated_at": 2000,
+     "anchored_by": "A"
+    },
+    "owners": [
+     [
+      0,
+      "A"
+     ],
+     [
+      1500,
+      "C"
+     ]
+    ],
+    "new_owner_binding": {
+     "key": "K2",
+     "anchor": 1600,
+     "activated_at": null,
+     "anchored_by": "C"
+    },
+    "action_time": 2500
+   },
+   "expected": {
+    "actionTimeAuthority": "false",
+    "currentAuthority": "false"
+   },
+   "derivation": "C anchored its own binding of K2 at 1600 (owner at 1600 is C), in force from 1600. At 2500 the agent's key is K2, so a log signed with K has action-time authority false; the current file names K2, so current authority for K is false."
+  },
+  {
+   "id": "transfer-post-activation-before",
+   "group": "transfer-after-activation-control",
+   "input": {
+    "key": "K",
+    "registration_key": "K",
+    "binding": {
+     "key": "K",
+     "anchor": 1000,
+     "activated_at": 1200,
+     "anchored_by": "A"
+    },
+    "owners": [
+     [
+      0,
+      "A"
+     ],
+     [
+      2000,
+      "C"
+     ]
+    ],
+    "action_time": 1500,
+    "anchored_at": 1800
+   },
+   "expected": {
+    "actionTimeAuthority": "true",
+    "anchorTimeAuthority": "true"
+   },
+   "derivation": "Control: B = 1200 < action 1500 < transfer 2000, anchored at 1800 before the transfer: both true."
+  },
+  {
+   "id": "transfer-post-activation-late-anchor-no-new-key",
+   "group": "transfer-after-activation-control",
+   "input": {
+    "key": "K",
+    "registration_key": "K",
+    "binding": {
+     "key": "K",
+     "anchor": 1000,
+     "activated_at": 1200,
+     "anchored_by": "A"
+    },
+    "owners": [
+     [
+      0,
+      "A"
+     ],
+     [
+      2000,
+      "C"
+     ]
+    ],
+    "action_time": 1500,
+    "anchored_at": 2100
+   },
+   "expected": {
+    "actionTimeAuthority": "true",
+    "anchorTimeAuthority": "unknown"
+   },
+   "derivation": "The action at 1500 is under A's binding: true. The day is first anchored at 2100, after the transfer; the binding no longer governs (L85) and C published no other key, so L197's false (a change of owner whose new owner published another key) does not apply and only the file remains: unknown. See OQ1."
+  },
+  {
+   "id": "transfer-post-activation-late-anchor-new-key",
+   "group": "transfer-after-activation-control",
+   "input": {
+    "key": "K",
+    "registration_key": "K2",
+    "binding": {
+     "key": "K",
+     "anchor": 1000,
+     "activated_at": 1200,
+     "anchored_by": "A"
+    },
+    "owners": [
+     [
+      0,
+      "A"
+     ],
+     [
+      2000,
+      "C"
+     ]
+    ],
+    "new_owner_binding": {
+     "key": "K2",
+     "anchor": 2050,
+     "activated_at": null,
+     "anchored_by": "C"
+    },
+    "action_time": 1500,
+    "anchored_at": 2100
+   },
+   "expected": {
+    "actionTimeAuthority": "true",
+    "anchorTimeAuthority": "false"
+   },
+   "derivation": "Same, but C anchored K2 at 2050: the day is first anchored after K stopped being the agent's key by a change of owner whose new owner published another key, so anchor-time MUST be false (L196-198)."
+  }
+ ],
+ "open_questions": [
+  {
+   "id": "OQ1",
+   "text": "After a transfer, when the new owner has published no other key: L85 says the binding no longer governs and L101-103 make a file-only key current-authority only, which gives unknown. L196-198 name 'a change of owner whose new owner published another key' as what ends authority, which reads as if a transfer alone does not. These candidates take unknown. If the intent is false (a transfer ends the previous owner's key authority outright), L196-198 should drop the 'published another key' condition, and transfer-pre-activation-after-transfer and transfer-post-activation-late-anchor-no-new-key flip to false."
+  },
+  {
+   "id": "OQ2",
+   "text": "Before activation, under a governing binding: these candidates take false (the non-rewritable history positively shows the key not yet in force). A reading that only a governing in-force binding is evidence at all would give unknown instead. The text does not say which; L82 only says authority starts at activation."
+  },
+  {
+   "id": "OQ3",
+   "text": "Units: binding.block and action positions are block-based, ERC-8373's activated_at is Unix seconds. These candidates compare through the block timestamp, with activation inclusive as in 8373. Actions in the same block as the boundary all share its timestamp, so they are all in force; the text could say so."
+  }
+ ]
+}
