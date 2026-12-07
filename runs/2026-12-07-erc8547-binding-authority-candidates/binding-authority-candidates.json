@@ -1,15 +1,15 @@
 {
- "schema": "erc8547-binding-authority-candidates/1",
- "status": "CANDIDATE, re-pinned to 938abc7 after the author resolved OQ1-OQ3 on the thread; one new question (OQ4) is open and its case is not pinned",
+ "schema": "erc8547-binding-authority-candidates/2",
+ "status": "CANDIDATE, re-pinned to f8eb9bd after the author resolved OQ4 on the thread; all four open questions are resolved and every case is pinned",
  "sources": {
-  "erc8547": "ethereum/ERCs PR 2319 @ 938abc76febfe55da92480c12f636a7426d12e65, ERCS/erc-8547.md (copy: erc-8547@938abc7.md)",
+  "erc8547": "ethereum/ERCs PR 2319 @ f8eb9bd0d43b8a56b39540de5308965097fbc690, ERCS/erc-8547.md (copy: erc-8547@f8eb9bd.md)",
   "erc8373": "ethereum/ERCs master @ 82c49657, ERCS/erc-8373.md, profile pq_key_binding.v2"
  },
  "conventions": [
-  "Times are block timestamps in Unix seconds. An action's position and anchoredAt(day) are compared with ERC-8373 boundaries through the timestamp of the block they are in (8547 L209).",
+  "Times are block timestamps in Unix seconds. An action's position and anchoredAt(day) are compared with ERC-8373 boundaries through the timestamp of the block they are in (8547 L212).",
   "binding.anchor is the timestamp of the block the binding was anchored in (8547 binding.block); binding.activated_at is the ERC-8373 member; B = max(anchor, activated_at) (8373 L181).",
   "owners is the identity's ownership history: [time, owner], from registration; the owner-at-binding check reads it at binding.anchor (8547 L82-84).",
-  "Only the result fields named in expected are pinned; currentAuthority is decided by the current registration file alone (8547 L197) and is pinned where it shows that the binding does not decide it."
+  "Only the result fields named in expected are pinned; currentAuthority is decided by the current registration file alone (8547 L200) and is pinned where it shows that the binding does not decide it."
  ],
  "cases": [
   {
@@ -35,7 +35,7 @@
    "expected": {
     "actionTimeAuthority": "false"
    },
-   "derivation": "Owner at anchor is A = binder (L82). Authority starts at B = max(1000, 2000) = 2000 (L84; 8373 L181). The governing, non-rewritable history shows K not yet in force at 1500, so the key was not the agent's key then: false, not true, not unknown. Now stated outright: under a governing binding, before its activation boundary, false (L207)."
+   "derivation": "Owner at anchor is A = binder (L82). Authority starts at B = max(1000, 2000) = 2000 (L84; 8373 L181). The governing, non-rewritable history shows K not yet in force at 1500, so the key was not the agent's key then: false, not true, not unknown. Now stated outright: under a governing binding, before its activation boundary, false (L210)."
   },
   {
    "id": "act-at-activation",
@@ -60,7 +60,7 @@
    "expected": {
     "actionTimeAuthority": "true"
    },
-   "derivation": "in_force is half-open with activation inclusive (8373 L191): t == B is in force. Comparison through the block timestamp, activation inclusive (L209)."
+   "derivation": "in_force is half-open with activation inclusive (8373 L191): t == B is in force. Comparison through the block timestamp, activation inclusive (L212)."
   },
   {
    "id": "act-after-activation",
@@ -111,7 +111,7 @@
    "expected": {
     "anchorTimeAuthority": "false"
    },
-   "derivation": "Anchor-time authority is the key history at anchoredAt(day) (L196): at 1800 K is not yet in force."
+   "derivation": "Anchor-time authority is the key history at anchoredAt(day) (L199): at 1800 K is not yet in force."
   },
   {
    "id": "anchor-after-activation",
@@ -191,7 +191,7 @@
    "expected": {
     "actionTimeAuthority": "unknown"
    },
-   "derivation": "X anchors a binding of K at 1000 while A owns the identity, then X acquires it at 1200. At 1500 X is the owner, so under owner-at-the-time alone the binding would govern. But the binding's classical key MUST be the identity's owner at binding.block (L82-84), and at 1000 that is A, so this binding never counts for the agent; only the file remains: unknown (L97-100). X has to anchor a new binding after acquiring the identity."
+   "derivation": "X anchors a binding of K at 1000 while A owns the identity, then X acquires it at 1200. At 1500 X is the owner, so under owner-at-the-time alone the binding would govern. But the binding's classical key MUST be the identity's owner at binding.block (L82-84), and at 1000 that is A, so this binding never counts for the agent; only the file remains: unknown (L100-103). X has to anchor a new binding after acquiring the identity."
   },
   {
    "id": "transfer-pre-activation-before-transfer",
@@ -220,7 +220,7 @@
    "expected": {
     "actionTimeAuthority": "false"
    },
-   "derivation": "Owner-at-binding check passes (A at 1000). At 1200 A still owns it, so the binding governs, and it shows K not yet in force (B = 2000): false. Now stated outright: under a governing binding, before its activation boundary, false (L207)."
+   "derivation": "Owner-at-binding check passes (A at 1000). At 1200 A still owns it, so the binding governs, and it shows K not yet in force (B = 2000): false. Now stated outright: under a governing binding, before its activation boundary, false (L210)."
   },
   {
    "id": "transfer-pre-activation-after-transfer",
@@ -250,7 +250,7 @@
     "actionTimeAuthority": "false",
     "currentAuthority": "true"
    },
-   "derivation": "After the transfer at 1500 the binding no longer governs the agent (L87), and a change of owner ends the previous owner's key's authority by itself, whether or not the new owner has published another key: from the transfer on that key is false, not unknown (L200-204). currentAuthority is still true from the file (L197). Was unknown at 3fc75c7 (OQ1)."
+   "derivation": "After the transfer at 1500 the binding no longer governs the agent (L87), and a change of owner ends the previous owner's key's authority by itself, whether or not the new owner has published another key: from the transfer on that key is false, not unknown (L203-207). currentAuthority is still true from the file (L200). Was unknown at 3fc75c7 (OQ1)."
   },
   {
    "id": "transfer-pre-activation-new-owner-key",
@@ -348,7 +348,7 @@
     "actionTimeAuthority": "true",
     "anchorTimeAuthority": "false"
    },
-   "derivation": "The action at 1500 is under A's binding: true. The day is first anchored at 2100, after the change of owner at 2000, which by itself ended K's authority over the agent, so a log first anchored after that MUST get false for anchor-time (L200-204). Was unknown at 3fc75c7 (OQ1)."
+   "derivation": "The action at 1500 is under A's binding: true. The day is first anchored at 2100, after the change of owner at 2000, which by itself ended K's authority over the agent, so a log first anchored after that MUST get false for anchor-time (L203-207). Was unknown at 3fc75c7 (OQ1)."
   },
   {
    "id": "transfer-post-activation-late-anchor-new-key",
@@ -385,7 +385,7 @@
     "actionTimeAuthority": "true",
     "anchorTimeAuthority": "false"
    },
-   "derivation": "Same, but C anchored K2 at 2050: the day is first anchored after K stopped being the agent's key by a change of owner whose new owner published another key, so anchor-time MUST be false (L200-204)."
+   "derivation": "Same, but C anchored K2 at 2050: the day is first anchored after K stopped being the agent's key by a change of owner whose new owner published another key, so anchor-time MUST be false (L203-207)."
   },
   {
    "id": "transfer-then-new-owner-rebinds-same-key-gap",
@@ -462,7 +462,6 @@
   {
    "id": "transfer-back-to-original-owner",
    "group": "transfer-back",
-   "undecided": true,
    "input": {
     "key": "K",
     "registration_key": "K",
@@ -488,42 +487,78 @@
     ],
     "action_time": 2500
    },
-   "expected": null,
-   "readings": {
-    "owner-at-the-time": {
-     "actionTimeAuthority": "true"
-    },
-    "transfer-ends-for-good": {
-     "actionTimeAuthority": "false"
-    }
+   "expected": {
+    "actionTimeAuthority": "false"
    },
-   "derivation": "A binds K, sells to C at 1500, buys back at 2000; action at 2500, no new binding. L87 says the binding stops governing 'under the owner-at-the-time rule', and at 2500 the owner is A again, the binder: that reading gives true. L200-204 says the change of owner ends the previous owner's key 'from the transfer on', which reads as permanent: false. The text does not say which, so this case is not pinned (OQ4)."
+   "derivation": "A binds K, sells to C at 1500, buys back at 2000; action at 2500, no new binding. The end is final: a binding governs only from its activation boundary until the first transfer of the identity after it, and never again, even if the identity returns to the owner who made it (L87-91). A's old binding is false after the buy-back. Was undecided at 938abc7 (OQ4)."
+  },
+  {
+   "id": "returning-owner-rebinds",
+   "group": "transfer-back",
+   "input": {
+    "key": "K",
+    "registration_key": "K",
+    "binding": {
+     "key": "K",
+     "anchor": 1000,
+     "activated_at": null,
+     "anchored_by": "A"
+    },
+    "owners": [
+     [
+      0,
+      "A"
+     ],
+     [
+      1500,
+      "C"
+     ],
+     [
+      2000,
+      "A"
+     ]
+    ],
+    "new_owner_binding": {
+     "key": "K",
+     "anchor": 2100,
+     "activated_at": null,
+     "anchored_by": "A"
+    },
+    "action_time": 2200,
+    "anchored_at": 2050
+   },
+   "expected": {
+    "actionTimeAuthority": "true",
+    "anchorTimeAuthority": "false"
+   },
+   "derivation": "Same history, and A anchors a NEW binding of the same key K at 2100, after buying back (A owns it at 2100, so it counts, L82-84). A returning owner binds again, the same key allowed, and is governed by that new binding from its own activation boundary (L87-91): true at 2200. At 2050 the old binding has ended for good and the new one does not exist yet: false."
   }
  ],
  "open_questions": [
   {
    "id": "OQ1",
    "status": "resolved in 938abc7",
-   "text": "A transfer alone ends the previous owner's key: false, not unknown (L200-204). Two cases flipped."
+   "text": "A transfer alone ends the previous owner's key: false, not unknown (L203-207). Two cases flipped."
   },
   {
    "id": "OQ2",
    "status": "resolved in 938abc7",
-   "text": "Before activation under a governing binding: false (L207). No change."
+   "text": "Before activation under a governing binding: false (L210). No change."
   },
   {
    "id": "OQ3",
    "status": "resolved in 938abc7",
-   "text": "Blocks and activation seconds compare through the block timestamp, activation inclusive (L209). No change."
+   "text": "Blocks and activation seconds compare through the block timestamp, activation inclusive (L212). No change."
   },
   {
    "id": "OQ4",
-   "status": "open",
-   "text": "Transfer back to the original owner (A -> C -> A) with no new binding: does A's old binding govern again under the owner-at-the-time rule (L87), or did the first transfer end it for good, 'from the transfer on' (L200-204)? Case transfer-back-to-original-owner lists both readings and is not pinned until the text says which."
+   "status": "resolved in f8eb9bd",
+   "text": "Transfer back to the original owner: the old binding ends for good at the first transfer and never governs again; a returning owner binds again (L87-91). The case is pinned false; a re-binding case was added."
   }
  ],
  "history": [
   "9fbd468: first set, pinned to 3fc75c7, OQ1-OQ3 open",
-  "this revision: re-pinned to 938abc7; OQ1 resolved as false (two cases flip unknown -> false), OQ2 resolved as false (no change), OQ3 resolved as written (no change); two cases added; OQ4 opened"
+  "this revision: re-pinned to 938abc7; OQ1 resolved as false (two cases flip unknown -> false), OQ2 resolved as false (no change), OQ3 resolved as written (no change); two cases added; OQ4 opened",
+  "this revision: re-pinned to f8eb9bd; OQ4 resolved as 'ends for good' (a binding governs from its activation until the first transfer after it, never again): the transfer-back case is pinned false; one case added (returning owner re-binds); clauses re-cited"
  ]
 }
