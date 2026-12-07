@@ -7,5 +7,6 @@ Each run lives in its own dated folder, pinned to the exact commits it read, wit
 | Run | What |
 |---|---|
 | [`runs/2026-12-07-erc8547-binding-authority-candidates`](runs/2026-12-07-erc8547-binding-authority-candidates) | ERC-8547 × ERC-8373: how a `postQuantum.binding` decides authority (activation, transfer, re-binding), re-pinned to f8eb9bd with all four open questions resolved by the author; plus an independent check of the `pq-leaf-v2` vector. 17 cases, 8 authority mutants, 9 leaf mutants. |
+| [`runs/2026-12-07-erc8547-pavlo-phase4-corpus-check`](runs/2026-12-07-erc8547-pavlo-phase4-corpus-check) | Coverage check of pipavlo82's ERC-8547 Phase 4 authority oracle @0c054d7: what its 18/18 can fail. Two mutants survive (anchor-time and current authority are never compared); the fixtures have no owner history; 6 of 18 declared ids are executed. Values agree with ours wherever both test the same shape. |
 
 License: CC0-1.0.

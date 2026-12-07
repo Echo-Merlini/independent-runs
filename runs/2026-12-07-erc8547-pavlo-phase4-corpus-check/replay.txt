@@ -1,0 +1,14 @@
+== mutants (oracle compares actionTimeAuthority only)
+baseline               18/18  baseline  []
+transfer_ignored       13/18  killed  ['transfer_same_block_after_log', 'action_after_transfer', 'transfer_at_activation', 'buy_back_without_rebinding', 'A_to_B_to_A_without_rebind']
+activation_ignored     16/18  killed  ['before_activation', 'returning_owner_rebind_before_activation']
+anchor_always_true     18/18  SURVIVES  []
+current_always_true    18/18  SURVIVES  []
+== identical fixtures
+  same input: ['action_after_transfer', 'buy_back_without_rebinding', 'A_to_B_to_A_without_rebind']
+== fixtures with no transfer modelled
+   ['returning_owner_rebind_before_activation', 'returning_owner_rebind_at_activation']
+== declared vs executed ids
+  declared 18, executed 18, shared 6
+  declared only: ['A_to_B_to_A_without_rebinding', 'action_after_activation', 'action_before_activation', 'action_exactly_at_activation', 'binding_anchored_before_activation', 'conflicting_ownership_evidence', 'missing_ownership_proof', 'multiple_ownership_epochs', 'smart_account_no_8373_route', 'stale_registration_with_immutable_binding', 'transfer_exactly_at_activation', 'transfer_is_not_pq_revocation']
+  executed only: ['A_to_B_to_A_without_rebind', 'action_after_transfer', 'action_before_transfer_anchor_after', 'after_activation', 'at_activation', 'before_activation', 'buy_back_without_rebinding', 'conflicting_or_missing_ownership_history', 'registration_only', 'stale_registration_binding_history', 'transfer_at_activation', 'transfer_same_block_after_log']
