@@ -1,0 +1,31 @@
+actionId 0x4ee6139cecbdeb4ba4339204809d36b7789f59005adcf4a81af2f89f6a02d25b  domainSeparator 0x3f172de369fe2d368d8e53eb257ca6e80239d0b9a6baf4ce2257b0e52509ad47 == §4.1
+test key address 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 == expectedVerifier
+
+step A ALLOW rev 1: digest matches the published one
+   recover over raw digest      -> 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 == expectedVerifier
+   recover over EIP-191 prefix  -> 0x57Cd5D20d22de724b43F6B0Ca8B9bcdFE605e3Ab != expectedVerifier
+   low-s True, v 27; published bytes = deterministic signature over the raw EIP-712 digest
+
+step B ALLOW rev 2: digest matches the published one
+   recover over raw digest      -> 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 == expectedVerifier
+   recover over EIP-191 prefix  -> 0xFE8b25C2cd01e7755B488d4d0fbFf95deF8bF5C4 != expectedVerifier
+   low-s True, v 27; published bytes = deterministic signature over the raw EIP-712 digest
+
+step C DENY rev 2: digest matches the published one
+   recover over raw digest      -> 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 == expectedVerifier
+   recover over EIP-191 prefix  -> 0xaA342209af3Bf882F0547453791cEc69195e533b != expectedVerifier
+   low-s True, v 27; published bytes = deterministic signature over the raw EIP-712 digest
+
+== reference model, A -> B -> C at t = 1796650000
+   A: accepted: initialises EMPTY | release True
+   B: rejected: expired ALLOW (expiry-first) | stored (1, 'ALLOW') | release True
+   C: accepted: higher revision replaces | stored (2, 'DENY', 'clear') | release False
+== other orderings at t (the end state should never release once C is in)
+   ACB: stored (2, 'DENY') release False   [A: accepted: initialises EMPTY; C: accepted: higher revision replaces; B: rejected: expired ALLOW (expiry-first)]
+   CAB: stored (2, 'DENY') release False   [C: accepted: initialises EMPTY; A: ignored: lower revision; B: rejected: expired ALLOW (expiry-first)]
+   BCA: stored (2, 'DENY') release False   [B: rejected: expired ALLOW (expiry-first); C: accepted: initialises EMPTY; A: ignored: lower revision]
+   CBA: stored (2, 'DENY') release False   [C: accepted: initialises EMPTY; B: rejected: expired ALLOW (expiry-first); A: ignored: lower revision]
+   BAC: stored (2, 'DENY') release False   [B: rejected: expired ALLOW (expiry-first); A: accepted: initialises EMPTY; C: accepted: higher revision replaces]
+== mutants the sequence should catch
+   no expiry-first for ALLOW: stored (2, 'ALLOW', True) release False -> caught   [A: accepted: initialises EMPTY; B: accepted: higher revision replaces; C: marked conflicted]
+   DENY expires like ALLOW: stored (1, 'ALLOW', False) release True -> caught   [A: accepted: initialises EMPTY; B: rejected: expired ALLOW (expiry-first); C: rejected: expired DENY (symmetric mutant)]

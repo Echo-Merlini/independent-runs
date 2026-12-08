@@ -1,0 +1,16 @@
+$ forge test --offline        # solc 0.8.24, ghcr.io/foundry-rs/foundry, --network none
+Ran 6 tests for test/EscrowVerdictSig.t.sol:EscrowVerdictSigTest
+[PASS] test_actionId_and_domain_match_4_1() (gas: 5935)
+[PASS] test_negative_changed_field_does_not_recover() (gas: 7984)
+[PASS] test_negative_eip191_prefixed_does_not_recover() (gas: 8562)
+[PASS] test_stepA_ALLOW_rev1() (gas: 8034)
+[PASS] test_stepB_ALLOW_rev2_expired() (gas: 8078)
+[PASS] test_stepC_DENY_rev2_expired() (gas: 8100)
+Suite result: ok. 6 passed; 0 failed; 0 skipped
+
+# mutation check: domain version "0.3" -> "0.4" plus one signature byte changed
+[FAIL: domainSeparator] test_actionId_and_domain_match_4_1()
+[FAIL: digest A] test_stepA_ALLOW_rev1()
+[FAIL: digest B] test_stepB_ALLOW_rev2_expired()
+[FAIL: digest C] test_stepC_DENY_rev2_expired()
+Suite result: FAILED. 2 passed; 4 failed

@@ -1,0 +1,53 @@
+{
+ "base": {
+  "chainId": 1,
+  "escrow": "0x1111111111111111111111111111111111111111",
+  "payoutId": "0x0000000000000000000000000000000000000000000000000000000000000007",
+  "actor": "0x2222222222222222222222222222222222222222",
+  "recipient": "0x3333333333333333333333333333333333333333",
+  "token": "0x4444444444444444444444444444444444444444",
+  "amount": 1000000000,
+  "policyHash": "0xdcdb689e91bc7d5fb5b93a2b9718623f035bb3067314b9ed5534da415dfb0a88",
+  "evidenceRoot": "0xaa45883f253748cb44fdb3d0937f72cabfad5b7865a7668172943a3f73f8032d",
+  "domainName": "EscrowPreExecutionVerdict",
+  "domainVersion": "0.3",
+  "domainSeparator": "0x3f172de369fe2d368d8e53eb257ca6e80239d0b9a6baf4ce2257b0e52509ad47"
+ },
+ "vectors": {
+  "expectedVerifier": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "testPrivateKey": "0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d",
+  "evalTimestamp": 1796650000
+ },
+ "steps": [
+  {
+   "step": "A",
+   "verdict": "ALLOW",
+   "code": 1,
+   "rev": 1,
+   "issuedAt": 1796600000,
+   "expiresAt": 1796686400,
+   "digest": "0x311d08cbf5f94fbe20bc1e758e811775a1c8a8a6bda5ca3a4e8e5a80dac2ab01",
+   "sig": "0x206738b50deb22d89b8d710580fb54d2112c1bb719b349c878ad121473dfa38800d99b012af7a528c0fefafdb978b6efa31baddc580fbc04efbaaa529ecf0b461b"
+  },
+  {
+   "step": "B",
+   "verdict": "ALLOW",
+   "code": 1,
+   "rev": 2,
+   "issuedAt": 1796610000,
+   "expiresAt": 1796640000,
+   "digest": "0x40bb7904113d9d1ed74f2dd4d3a7083ed5b116b146b2713892465f63319b0bf6",
+   "sig": "0x18ea79f3f19822eb86414c915b2ef559cee7527844b946e6e7496463f2c17238579f80eda4bca09b2971d3b539e789f58f709f4f262ea8de0fbb46cae43101ec1b"
+  },
+  {
+   "step": "C",
+   "verdict": "DENY",
+   "code": 2,
+   "rev": 2,
+   "issuedAt": 1796620000,
+   "expiresAt": 1796645000,
+   "digest": "0x7188252eb1977286a3bb3e2c8e8546cd5c9877388453800f30ce96e0e4ba6954",
+   "sig": "0x39ef31348350dc29ad6834dc1d57a81f72051d9a277ac98bf0aa9b610d53707a5debe26a3f9662e07ee4684eb4eb0eccea864eafcd0646474255314869dc8f831b"
+  }
+ ]
+}
