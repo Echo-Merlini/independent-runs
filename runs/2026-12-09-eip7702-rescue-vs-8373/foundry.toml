@@ -1,0 +1,6 @@
+[profile.default]
+src = "contracts"
+out = "build"
+solc = "0.8.24"
+offline = true
+evm_version = "cancun"
