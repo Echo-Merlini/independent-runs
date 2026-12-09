@@ -4,7 +4,7 @@ Our own proposal for #2339, not an independent replay of someone else's work. St
 resolves the in-force state "applying rotations, revocations, terminality", but the in-force rule never said what
 terminality does there. The WG chose option (a): define it. Local branch on top of #2339 b135281, not pushed.
 
-**Current revision (29836d5):**
+**Current revision (text 29836d5 + checkpoint wording, vectors unchanged):**
 - *Terminal records in resolution*: a verified `terminal_owner` ends authority from its anchor time, ties included,
   permanently; a verified `terminal_incident` too, until an admitted recovery's successor is reached, without reopening
   the incident window; after that ordinary resolution governs, later rotations included; a record whose anchor is
@@ -32,6 +32,8 @@ Careful mode: `python:3.12-slim`, `--network none --read-only --cap-drop ALL`; o
 Pavlo's review (independent JS model 23/23, then 32/32 + 14/14) and babyblueviper's rerun; then CryptoGeekPT's read
 (7685) and Pavlo's three-check split (7687 and after) led to the registry-chain rule, which replaced the
 unresolved-candidate rule.
+
+**After Pavlo's APPROVE_SCOPED on the resolution model (32/32, 13/13 in his JS model at 29836d5):** the terminal history is established by reading the registry chain at an authenticated finalized checkpoint the consumer states; the finality text no longer claims that the same checkpoint alone gives the same result (same checkpoint and same evidence do). Text only.
 
 Open and stipulated: which key authenticates an `agent_terminal` record (authority is an input); succession;
 finality of anchor times outside position comparisons.
