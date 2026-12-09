@@ -23,12 +23,15 @@ OK  rotation_after_recovery#1        t=900  {"state": "in_force", "binding": "c"
 OK  unresolved_candidate#0           t=250  {"state": "in_force", "binding": "g1", "unresolved_candidates": 1}
 OK  unresolved_candidate#1           t=400  {"state": "in_force", "binding": "g1", "unresolved_candidates": 1}
 OK  candidate_next_to_verified#0     t=400  {"state": "authority_revoked", "unresolved_candidates": 1}
+OK  established_unavailable#0        t=250  {"state": "in_force", "binding": "g1"}
+OK  established_unavailable#1        t=400  {"state": "authority_revoked"}
 OK  history_unestablished#0          t=150  {"state": "unverifiable", "reason": "terminal_history_unverifiable"}
 OK  history_unestablished#1          t=400  {"state": "unverifiable", "reason": "terminal_history_unverifiable"}
 OK  revocation_unchanged#0           t=240  {"state": "in_force", "binding": "g1"}
 OK  revocation_unchanged#1           t=260  {"state": "authority_revoked"}
 OK  revocation_unchanged#2           t=400  {"state": "authority_revoked"}
-30/30 cases reproduced
+32/32 cases reproduced
+mutant killed: a record verified earlier becomes a candidate when its proof can't be re-fetched
 mutant killed: a recovery successor governs for good (later rotations ignored)
 mutant killed: an unresolved candidate is applied at its claimed anchor time
 mutant killed: an unresolved candidate holds every artifact (option C)
