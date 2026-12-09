@@ -18,10 +18,22 @@ OK  unverifiable_record#2            t=400  {"state": "unverifiable", "reason": 
 OK  refuted_record#0                 t=400  {"state": "in_force", "binding": "g1"}
 OK  unverifiable_beats_verified#0    t=250  {"state": "authority_revoked"}
 OK  unverifiable_beats_verified#1    t=400  {"state": "unverifiable", "reason": "terminal_authority_unverifiable"}
+OK  rotation_after_recovery#0        t=600  {"state": "in_force", "binding": "b"}
+OK  rotation_after_recovery#1        t=900  {"state": "in_force", "binding": "c"}
+OK  unresolved_candidate#0           t=250  {"state": "in_force", "binding": "g1", "unresolved_candidates": 1}
+OK  unresolved_candidate#1           t=400  {"state": "in_force", "binding": "g1", "unresolved_candidates": 1}
+OK  candidate_next_to_verified#0     t=400  {"state": "authority_revoked", "unresolved_candidates": 1}
+OK  history_unestablished#0          t=150  {"state": "unverifiable", "reason": "terminal_history_unverifiable"}
+OK  history_unestablished#1          t=400  {"state": "unverifiable", "reason": "terminal_history_unverifiable"}
 OK  revocation_unchanged#0           t=240  {"state": "in_force", "binding": "g1"}
 OK  revocation_unchanged#1           t=260  {"state": "authority_revoked"}
 OK  revocation_unchanged#2           t=400  {"state": "authority_revoked"}
-23/23 cases reproduced
+30/30 cases reproduced
+mutant killed: a recovery successor governs for good (later rotations ignored)
+mutant killed: an unresolved candidate is applied at its claimed anchor time
+mutant killed: an unresolved candidate holds every artifact (option C)
+mutant killed: an unresolved candidate is dropped without being reported
+mutant killed: a terminal history that cannot be read is ignored
 mutant killed: terminality ignored in resolution (option b)
 mutant killed: a record at exactly t does not apply (tie exclusive)
 mutant killed: a recovery reopens the incident window back to T_i

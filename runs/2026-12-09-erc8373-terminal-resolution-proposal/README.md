@@ -6,14 +6,15 @@ terminality does there. WG discussion (Pavlo, 9 Dec) chose option (a): define it
 
 - `spec.diff`: the proposed text against #2339 head b135281 (local branch, not pushed): the Terminality bullet is
   amended, and a new *Terminal records in resolution* paragraph gives four rules plus the tie.
-- `pq-key-binding-v1.terminal-resolution-vectors.json`: 23 cases, expectations hand-written from that text
+- `pq-key-binding-v1.terminal-resolution-vectors.json`: 30 cases, expectations hand-written from that text
   (`gen_terminal_resolution_vectors.py` only lays them out).
-- `terminal_resolution_check.py`: standard library; reproduces 23/23 and kills 8/8 mutants (option (b), tie
+- `terminal_resolution_check.py`: standard library; reproduces 30/30 and kills 13/13 mutants (recovery successor pinned, unresolved candidate applied at its claimed time / holding every artifact / unreported, unreadable history ignored, option (b), tie
   exclusive, incident window reopened by recovery, unverifiable holding earlier artifacts, refuted applying,
   terminal_owner liftable, late incident counted as lifted, verified-before-unverifiable).
 - The first mutant run had "a recovery lifts terminal_owner" SURVIVING; the `owner_not_liftable` case was added for it.
 - Dependent suites unchanged at the same head: terminal-transfer 13/13 (8/8 mutants), recovery 25/25, v1 cutoff 53/53.
 - Run in careful mode: `python:3.12-slim`, `--network none --read-only --cap-drop ALL`. Output in `out/check.txt`.
 
-Open, and stipulated here: which key authenticates an `agent_terminal` record (authority is given per record); a record
-whose anchor proof cannot be fetched (an OPEN comment proposes it is not yet in the history and holds nothing).
+**Revision (same day), after Pavlo's AGREE_WITH_CONDITIONS (independent JS model, 23/23):** later rotations after a recovery govern by the ordinary rule; a terminal record whose anchor proof cannot be obtained is an unresolved candidate (not in the history, applied nowhere, reported on every decision); an unreadable terminal history makes artifacts unverifiable, as admission step 1 does. Seven cases and five mutants added.
+
+Open, and stipulated here: which key authenticates an `agent_terminal` record (authority is given per record); 
