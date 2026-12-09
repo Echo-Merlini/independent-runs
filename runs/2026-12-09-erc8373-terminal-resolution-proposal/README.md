@@ -25,7 +25,7 @@ mutants); `pq-key-binding-v1.terminal-transfer-vectors.json` + `terminal_transfe
 off-registry record is refuted, so it admits; 13/13, 8/8 mutants, two of them now about off-registry records);
 CONDITIONAL on signer option 2b: `pq-key-binding-v1.terminal-signer-2b-conditional-vectors.json` +
 `terminal_signer_2b_check.py` (admission cases from the eip7702-rescue run plus resolution cases; S2 flips under 2b,
-S4 stays permanent for a single owner; 16/16, 3/3 mutants). Recovery 25/25 and v1 cutoff 53/53 unchanged.
+S4 stays permanent for a single owner; 16/16, 3/3 mutants). Recovery classes 25/25, D5 admission transition 46/46 and precedence 2/2, and v1 cutoff 53/53 unchanged: the D5 admission predicates are preserved.
 Careful mode: `python:3.12-slim`, `--network none --read-only --cap-drop ALL`; output in `out/`.
 
 **History:** first version 23 cases / 8 mutants (a "recovery lifts terminal_owner" survivor was closed); revised after
@@ -38,6 +38,8 @@ unresolved-candidate rule.
 **After CryptoGeekPT's 7693:** an identity whose subject names no registry has an empty terminal history (ordinary artifacts resolve normally; it can't issue terminal records); a checkpoint at block K covers artifacts strictly before K's timestamp, since registry-chain timestamps are non-decreasing but not necessarily strict (Arbitrum); the three-block recovery note is scoped to chain anchors. Four cases and two mutants added.
 
 **After Pavlo's completeness observation:** terminal-history completeness is defined and bound to the identity (records at the registry or a named anchor contract, indexed by agent id), the checkpoint (an authenticated finalized block K, stated) and the boundary (t strictly before K's timestamp). A registry chain MUST guarantee non-decreasing timestamps; on one that doesn't, completeness is not established and terminality fails closed. Two cases and one mutant added.
+
+**After chuggieotis (oracle 32/32 at 29836d5):** one clause, finality establishes a record's position, not its authority. The D5 admission vectors are now in the run output to show admission is unchanged.
 
 Open and stipulated: which key authenticates an `agent_terminal` record (authority is an input); succession;
 finality of anchor times outside position comparisons.

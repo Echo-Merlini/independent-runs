@@ -77,5 +77,11 @@ mutant killed: a record whose authority is refuted still holds admission
 mutant killed: records applied by strict position instead of anchor time with ties
 mutant killed: records applied regardless of when they were anchored
 
+recovery-classes:
 25/25 cases reproduced
+D5 transition:
+46/46 cases reproduced
+D5 precedence:
+2/2 cases reproduced
+v1 cutoff:
 53/53 cases reproduced
