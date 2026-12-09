@@ -1,22 +1,37 @@
 # ERC-8373: terminal records in artifact resolution (proposal, 2026-12-09)
 
-Our own proposal for #2339, not an independent replay of someone else's work. The verification procedure's step 3
+Our own proposal for #2339, not an independent replay of someone else's work. Step 3 of the verification procedure
 resolves the in-force state "applying rotations, revocations, terminality", but the in-force rule never said what
-terminality does there. WG discussion (Pavlo, 9 Dec) chose option (a): define it.
+terminality does there. The WG chose option (a): define it. Local branch on top of #2339 b135281, not pushed.
 
-- `spec.diff`: the proposed text against #2339 head b135281 (local branch, not pushed): the Terminality bullet is
-  amended, and a new *Terminal records in resolution* paragraph gives four rules plus the tie.
-- `pq-key-binding-v1.terminal-resolution-vectors.json`: 32 cases, expectations hand-written from that text
-  (`gen_terminal_resolution_vectors.py` only lays them out).
-- `terminal_resolution_check.py`: standard library; reproduces 32/32 and kills 14/14 mutants (established record treated as a candidate, recovery successor pinned, unresolved candidate applied at its claimed time / holding every artifact / unreported, unreadable history ignored, option (b), tie
-  exclusive, incident window reopened by recovery, unverifiable holding earlier artifacts, refuted applying,
-  terminal_owner liftable, late incident counted as lifted, verified-before-unverifiable).
-- The first mutant run had "a recovery lifts terminal_owner" SURVIVING; the `owner_not_liftable` case was added for it.
-- Dependent suites unchanged at the same head: terminal-transfer 13/13 (8/8 mutants), recovery 25/25, v1 cutoff 53/53.
-- Run in careful mode: `python:3.12-slim`, `--network none --read-only --cap-drop ALL`. Output in `out/check.txt`.
+**Current revision (29836d5):**
+- *Terminal records in resolution*: a verified `terminal_owner` ends authority from its anchor time, ties included,
+  permanently; a verified `terminal_incident` too, until an admitted recovery's successor is reached, without reopening
+  the incident window; after that ordinary resolution governs, later rotations included; a record whose anchor is
+  verified but whose signer authority is unverifiable makes artifacts at or after it unverifiable; a refuted one has
+  no effect.
+- *Where terminal records are anchored*: `agent_terminal` records MUST be anchored on the identity registry's chain. A
+  record on another chain, with no on-chain position, or not shown at its stated position is refuted. No claimed anchor
+  time is ever used. If the consumer cannot establish the terminal history through an artifact's anchor time, it fails
+  closed (`terminal_history_unverifiable`), as admission step 1 does. A record already verified in a final block stays
+  established (consumer state is an input, like the finality rule). Incomparable holds disappear, since terminal
+  records and transfers share a chain.
+- *Finality of positions* (agreed in 7671) and the three-block recovery note are written in; the hold-scope OPEN is
+  settled by (a).
 
-**Revision (same day), after Pavlo's AGREE_WITH_CONDITIONS (independent JS model, 23/23):** later rotations after a recovery govern by the ordinary rule; a terminal record whose anchor proof cannot be obtained is an unresolved candidate (not in the history, applied nowhere, reported on every decision); an unreadable terminal history makes artifacts unverifiable, as admission step 1 does. Seven cases and five mutants added. Then, after Pavlo's 7681: a record the consumer has already verified stays in the history when its proof can't be re-fetched (two cases, one mutant).
+Files: `spec.diff` (vs b135281); `pq-key-binding-v1.terminal-resolution-vectors.json` (32 cases; three independent
+inputs: anchor evidence, signer authority, history completeness) with `terminal_resolution_check.py` (32/32, 13/13
+mutants); `pq-key-binding-v1.terminal-transfer-vectors.json` + `terminal_transfer_check.py` updated (case 10: an
+off-registry record is refuted, so it admits; 13/13, 8/8 mutants, two of them now about off-registry records);
+CONDITIONAL on signer option 2b: `pq-key-binding-v1.terminal-signer-2b-conditional-vectors.json` +
+`terminal_signer_2b_check.py` (admission cases from the eip7702-rescue run plus resolution cases; S2 flips under 2b,
+S4 stays permanent for a single owner; 16/16, 3/3 mutants). Recovery 25/25 and v1 cutoff 53/53 unchanged.
+Careful mode: `python:3.12-slim`, `--network none --read-only --cap-drop ALL`; output in `out/`.
 
-**Conditional on signer option 2b (not agreed):** `pq-key-binding-v1.terminal-signer-2b-conditional-vectors.json` + `terminal_signer_2b_check.py` (reuses `gate()` from the bundled, unchanged `terminal_transfer_check.py` at b135281). Positions from the eip7702-rescue attack run; S2 flips from refuse to admit under 2b, a PQ-signed retirement still refuses. 8/8, 3/3 mutants (`out/check-2b.txt`). Added after Pavlo (32/32 + 14/14 in his JS model) and babyblueviper supported it as a conditional vector.
+**History:** first version 23 cases / 8 mutants (a "recovery lifts terminal_owner" survivor was closed); revised after
+Pavlo's review (independent JS model 23/23, then 32/32 + 14/14) and babyblueviper's rerun; then CryptoGeekPT's read
+(7685) and Pavlo's three-check split (7687 and after) led to the registry-chain rule, which replaced the
+unresolved-candidate rule.
 
-Open, and stipulated here: which key authenticates an `agent_terminal` record (authority is given per record); 
+Open and stipulated: which key authenticates an `agent_terminal` record (authority is an input); succession;
+finality of anchor times outside position comparisons.

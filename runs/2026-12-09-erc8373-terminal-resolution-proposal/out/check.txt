@@ -1,60 +1,72 @@
-OK  owner_verified#0                 t=250  {"state": "in_force", "binding": "g1"}
-OK  owner_verified#1                 t=300  {"state": "authority_revoked"}
-OK  owner_verified#2                 t=400  {"state": "authority_revoked"}
-OK  owner_then_successor#0           t=600  {"state": "authority_revoked"}
-OK  owner_not_liftable#0             t=600  {"state": "authority_revoked"}
-OK  incident_no_recovery#0           t=150  {"state": "in_force", "binding": "g0"}
-OK  incident_no_recovery#1           t=400  {"state": "authority_revoked"}
-OK  incident_recovered#0             t=250  {"state": "in_force", "binding": "g1"}
-OK  incident_recovered#1             t=300  {"state": "authority_revoked"}
-OK  incident_recovered#2             t=450  {"state": "authority_revoked"}
-OK  incident_recovered#3             t=500  {"state": "in_force", "binding": "b"}
-OK  incident_recovered#4             t=600  {"state": "in_force", "binding": "b"}
-OK  incident_after_lift#0            t=650  {"state": "in_force", "binding": "b"}
-OK  incident_after_lift#1            t=700  {"state": "authority_revoked"}
-OK  unverifiable_record#0            t=250  {"state": "in_force", "binding": "g1"}
-OK  unverifiable_record#1            t=300  {"state": "unverifiable", "reason": "terminal_authority_unverifiable"}
-OK  unverifiable_record#2            t=400  {"state": "unverifiable", "reason": "terminal_authority_unverifiable"}
-OK  refuted_record#0                 t=400  {"state": "in_force", "binding": "g1"}
-OK  unverifiable_beats_verified#0    t=250  {"state": "authority_revoked"}
-OK  unverifiable_beats_verified#1    t=400  {"state": "unverifiable", "reason": "terminal_authority_unverifiable"}
-OK  rotation_after_recovery#0        t=600  {"state": "in_force", "binding": "b"}
-OK  rotation_after_recovery#1        t=900  {"state": "in_force", "binding": "c"}
-OK  unresolved_candidate#0           t=250  {"state": "in_force", "binding": "g1", "unresolved_candidates": 1}
-OK  unresolved_candidate#1           t=400  {"state": "in_force", "binding": "g1", "unresolved_candidates": 1}
-OK  candidate_next_to_verified#0     t=400  {"state": "authority_revoked", "unresolved_candidates": 1}
-OK  established_unavailable#0        t=250  {"state": "in_force", "binding": "g1"}
-OK  established_unavailable#1        t=400  {"state": "authority_revoked"}
-OK  history_unestablished#0          t=150  {"state": "unverifiable", "reason": "terminal_history_unverifiable"}
-OK  history_unestablished#1          t=400  {"state": "unverifiable", "reason": "terminal_history_unverifiable"}
-OK  revocation_unchanged#0           t=240  {"state": "in_force", "binding": "g1"}
-OK  revocation_unchanged#1           t=260  {"state": "authority_revoked"}
-OK  revocation_unchanged#2           t=400  {"state": "authority_revoked"}
+OK  owner_verified#0                         t=250  {"state": "in_force", "binding": "g1"}
+OK  owner_verified#1                         t=300  {"state": "authority_revoked"}
+OK  owner_verified#2                         t=400  {"state": "authority_revoked"}
+OK  owner_then_successor#0                   t=600  {"state": "authority_revoked"}
+OK  owner_not_liftable#0                     t=600  {"state": "authority_revoked"}
+OK  incident_no_recovery#0                   t=150  {"state": "in_force", "binding": "g0"}
+OK  incident_no_recovery#1                   t=400  {"state": "authority_revoked"}
+OK  incident_recovered#0                     t=250  {"state": "in_force", "binding": "g1"}
+OK  incident_recovered#1                     t=300  {"state": "authority_revoked"}
+OK  incident_recovered#2                     t=450  {"state": "authority_revoked"}
+OK  incident_recovered#3                     t=500  {"state": "in_force", "binding": "b"}
+OK  incident_recovered#4                     t=600  {"state": "in_force", "binding": "b"}
+OK  rotation_after_recovery#0                t=600  {"state": "in_force", "binding": "b"}
+OK  rotation_after_recovery#1                t=900  {"state": "in_force", "binding": "c"}
+OK  incident_after_lift#0                    t=650  {"state": "in_force", "binding": "b"}
+OK  incident_after_lift#1                    t=700  {"state": "authority_revoked"}
+OK  authority_unverifiable#0                 t=250  {"state": "in_force", "binding": "g1"}
+OK  authority_unverifiable#1                 t=300  {"state": "unverifiable", "reason": "terminal_authority_unverifiable"}
+OK  authority_unverifiable#2                 t=400  {"state": "unverifiable", "reason": "terminal_authority_unverifiable"}
+OK  authority_refuted#0                      t=400  {"state": "in_force", "binding": "g1"}
+OK  unverifiable_beats_verified#0            t=250  {"state": "authority_revoked"}
+OK  unverifiable_beats_verified#1            t=400  {"state": "unverifiable", "reason": "terminal_authority_unverifiable"}
+OK  anchor_refuted#0                         t=400  {"state": "in_force", "binding": "g1"}
+OK  anchor_refuted_authority_unverifiable#0  t=400  {"state": "in_force", "binding": "g1"}
+OK  history_incomplete#0                     t=150  {"state": "unverifiable", "reason": "terminal_history_unverifiable"}
+OK  history_incomplete#1                     t=400  {"state": "unverifiable", "reason": "terminal_history_unverifiable"}
+OK  history_through_prior_state#0            t=250  {"state": "in_force", "binding": "g1"}
+OK  history_through_prior_state#1            t=400  {"state": "authority_revoked"}
+OK  history_through_prior_state#2            t=600  {"state": "unverifiable", "reason": "terminal_history_unverifiable"}
+OK  revocation_unchanged#0                   t=240  {"state": "in_force", "binding": "g1"}
+OK  revocation_unchanged#1                   t=260  {"state": "authority_revoked"}
+OK  revocation_unchanged#2                   t=400  {"state": "authority_revoked"}
 32/32 cases reproduced
-mutant killed: a record verified earlier becomes a candidate when its proof can't be re-fetched
+mutant killed: incomplete terminal history ignored (fails open)
+mutant killed: prior verified state not used: established history read as incomplete
+mutant killed: a record the registry chain does not show is applied at its claimed time
+mutant killed: an unanchored record with unverifiable authority still holds
 mutant killed: a recovery successor governs for good (later rotations ignored)
-mutant killed: an unresolved candidate is applied at its claimed anchor time
-mutant killed: an unresolved candidate holds every artifact (option C)
-mutant killed: an unresolved candidate is dropped without being reported
-mutant killed: a terminal history that cannot be read is ignored
 mutant killed: terminality ignored in resolution (option b)
 mutant killed: a record at exactly t does not apply (tie exclusive)
 mutant killed: a recovery reopens the incident window back to T_i
-mutant killed: an unverifiable record holds earlier artifacts too
-mutant killed: a refuted record still applies
+mutant killed: an authority-unverifiable record holds earlier artifacts too
+mutant killed: an authority-refuted record still applies
 mutant killed: a recovery lifts terminal_owner
 mutant killed: an incident after the lift mark counts as lifted
 mutant killed: a verified terminal_owner decides before an unverifiable record
 
-dependent:
+OK  control: a transfer and no terminal records                                                          admit  verified
+OK  unlifted terminal_incident before the transfer; the seller signs consent                             refuse refuted
+OK  unlifted terminal_incident before the transfer; the transfer is offered as the lift                  refuse refuted
+OK  terminal_incident before the transfer, already lifted by a fleet recovery                            admit  verified
+OK  unlifted terminal_incident before the transfer; a valid fleet recovery comes with the binding        admit  verified
+OK  terminal_owner before the transfer                                                                   refuse refuted
+OK  terminal_owner whose authority check cannot run (known limit: holds admission)                       refuse unverifiable
+OK  terminal_owner whose authority check ran and failed (forged): not in the terminal history            admit  verified
+OK  terminal_owner entitled only before the transfer, anchored before it                                 refuse refuted
+OK  the same record anchored after the transfer: authority refuted, holds nothing                        admit  verified
+OK  the same record on another chain: not anchored on the registry's chain, so not a terminal record (refuted, holds nothing) admit  verified
+OK  same block: transfer tx 4, binding tx 5, terminal_owner tx 6: applies by anchor time, ties included  refuse refuted
+OK  terminal_owner anchored after the binding: does not apply                                            admit  verified
 13/13 cases reproduced
 mutant killed: a transfer accepted as a lift
 mutant killed: terminal records before the transfer ignored (holder-scoped chain)
-mutant killed: incomparable positions tie-broken: terminal first
-mutant killed: incomparable positions tie-broken: transfer first
+mutant killed: a record off the registry's chain is ordered by a tie-break: terminal first
+mutant killed: a record off the registry's chain holds admission as unverifiable (the old permanent hold)
 mutant killed: a record whose authority cannot be checked is ignored
 mutant killed: a record whose authority is refuted still holds admission
 mutant killed: records applied by strict position instead of anchor time with ties
 mutant killed: records applied regardless of when they were anchored
+
 25/25 cases reproduced
 53/53 cases reproduced
