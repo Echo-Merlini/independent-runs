@@ -33,10 +33,14 @@ OK  timestamps_unguaranteed#0                t=250  {"state": "unverifiable", "r
 OK  timestamps_unguaranteed#1                t=400  {"state": "unverifiable", "reason": "terminal_history_unverifiable"}
 OK  no_registry#0                            t=150  {"state": "in_force", "binding": "g0"}
 OK  no_registry#1                            t=400  {"state": "in_force", "binding": "g1"}
+OK  same_key_recovery#0                      t=250  {"state": "in_force", "binding": "g1"}
+OK  same_key_recovery#1                      t=450  {"state": "authority_revoked"}
+OK  same_key_recovery#2                      t=600  {"state": "in_force", "binding": "b"}
 OK  revocation_unchanged#0                   t=240  {"state": "in_force", "binding": "g1"}
 OK  revocation_unchanged#1                   t=260  {"state": "authority_revoked"}
 OK  revocation_unchanged#2                   t=400  {"state": "authority_revoked"}
-38/38 cases reproduced
+41/41 cases reproduced
+mutant killed: endpoint equality: a recovery to the pre-incident key reopens the window
 mutant killed: completeness established on a chain without a timestamp guarantee
 mutant killed: an artifact at exactly the checkpoint timestamp counted as covered
 mutant killed: an identity with no registry fails the history step

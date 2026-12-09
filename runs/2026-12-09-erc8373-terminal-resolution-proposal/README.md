@@ -19,8 +19,8 @@ terminality does there. The WG chose option (a): define it. Now opened as draft 
 - *Finality of positions* (agreed in 7671) and the three-block recovery note are written in; the hold-scope OPEN is
   settled by (a).
 
-Files: `spec.diff` (vs b135281); `pq-key-binding-v1.terminal-resolution-vectors.json` (38 cases; three independent
-inputs: anchor evidence, signer authority, history completeness) with `terminal_resolution_check.py` (38/38, 16/16
+Files: `spec.diff` (vs b135281); `pq-key-binding-v1.terminal-resolution-vectors.json` (41 cases; three independent
+inputs: anchor evidence, signer authority, history completeness) with `terminal_resolution_check.py` (41/41, 17/17
 mutants); `pq-key-binding-v1.terminal-transfer-vectors.json` + `terminal_transfer_check.py` updated (case 10: an
 off-registry record is refuted, so it admits; 13/13, 8/8 mutants, two of them now about off-registry records);
 CONDITIONAL on signer option 2b: `pq-key-binding-v1.terminal-signer-2b-conditional-vectors.json` +
@@ -42,6 +42,8 @@ unresolved-candidate rule.
 **After chuggieotis (oracle 32/32 at 29836d5):** one clause, finality establishes a record's position, not its authority. The D5 admission vectors are now in the run output to show admission is unchanged.
 
 **Before the PR (62d702b):** Pavlo's evidence-boundaries proposal added as an informative table in Security Considerations, and completeness (ii) now requires an implementation to state how it establishes exhaustiveness (a per-identity accumulator read by state proof is RECOMMENDED). Text only; Pavlo's JS replay of 38/38 + 16/16 stands.
+
+**On the PR (after Pavlo's 7702):** endpoint-equality vectors — a recovery successor with the pre-incident PQ key leaves the incident window revoked; a key-equality mutant is killed. Escrow return with the same key is covered by #2338's custody vectors (gap until re-binding).
 
 Open and stipulated: which key authenticates an `agent_terminal` record (authority is an input); succession;
 finality of anchor times outside position comparisons.
