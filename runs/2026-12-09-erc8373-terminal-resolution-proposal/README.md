@@ -2,7 +2,7 @@
 
 Our own proposal for #2339, not an independent replay of someone else's work. Step 3 of the verification procedure
 resolves the in-force state "applying rotations, revocations, terminality", but the in-force rule never said what
-terminality does there. The WG chose option (a): define it. Local branch on top of #2339 b135281, not pushed.
+terminality does there. The WG chose option (a): define it. Now opened as draft PR ethereum/ERCs#2361 (stacked on #2339 b135281; head 62d702b).
 
 **Current revision (e3, after CryptoGeekPT 7693):**
 - *Terminal records in resolution*: a verified `terminal_owner` ends authority from its anchor time, ties included,
@@ -40,6 +40,8 @@ unresolved-candidate rule.
 **After Pavlo's completeness observation:** terminal-history completeness is defined and bound to the identity (records at the registry or a named anchor contract, indexed by agent id), the checkpoint (an authenticated finalized block K, stated) and the boundary (t strictly before K's timestamp). A registry chain MUST guarantee non-decreasing timestamps; on one that doesn't, completeness is not established and terminality fails closed. Two cases and one mutant added.
 
 **After chuggieotis (oracle 32/32 at 29836d5):** one clause, finality establishes a record's position, not its authority. The D5 admission vectors are now in the run output to show admission is unchanged.
+
+**Before the PR (62d702b):** Pavlo's evidence-boundaries proposal added as an informative table in Security Considerations, and completeness (ii) now requires an implementation to state how it establishes exhaustiveness (a per-identity accumulator read by state proof is RECOMMENDED). Text only; Pavlo's JS replay of 38/38 + 16/16 stands.
 
 Open and stipulated: which key authenticates an `agent_terminal` record (authority is an input); succession;
 finality of anchor times outside position comparisons.
