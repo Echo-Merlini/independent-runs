@@ -45,7 +45,7 @@ unresolved-candidate rule.
 
 **On the PR (after Pavlo's 7702):** endpoint-equality vectors — a recovery successor with the pre-incident PQ key leaves the incident window revoked; a key-equality mutant is killed. Escrow return with the same key is covered by #2338's custody vectors (gap until re-binding).
 
-**Review fixes (b86196e, text only):** four independent passes at 9430a5b (Pavlo JS model, babyblueviper co-author run, CryptoGeekPT normative derivation with counterfactuals, chuggieotis oracle). Fixed CryptoGeekPT F1–F4 (ordinary resolution before the overlay; terminality named in the pre-cutoff guarantee; terminal history = every anchor-verified record whatever its authority; pending vs refuted positions), recorded F5 (recovery reusing the incident PQ key) as OPEN, and added babyblueviper's Rationale paragraph on why no rule is needed for an unfetchable terminal-record proof.
+**Review fixes (b86196e, then 4798ba9 for CryptoGeekPT's L281 leftover; text only):** four independent passes at 9430a5b (Pavlo JS model, babyblueviper co-author run, CryptoGeekPT normative derivation with counterfactuals, chuggieotis oracle). Fixed CryptoGeekPT F1–F4 (ordinary resolution before the overlay; terminality named in the pre-cutoff guarantee; terminal history = every anchor-verified record whatever its authority; pending vs refuted positions), recorded F5 (recovery reusing the incident PQ key) as OPEN, and added babyblueviper's Rationale paragraph on why no rule is needed for an unfetchable terminal-record proof.
 
 Open and stipulated: which key authenticates an `agent_terminal` record (authority is an input); succession;
 finality of anchor times outside position comparisons.
