@@ -4,7 +4,7 @@ Our own proposal for #2339, not an independent replay of someone else's work. St
 resolves the in-force state "applying rotations, revocations, terminality", but the in-force rule never said what
 terminality does there. The WG chose option (a): define it. Local branch on top of #2339 b135281, not pushed.
 
-**Current revision (text 29836d5 + checkpoint wording, vectors unchanged):**
+**Current revision (e3, after CryptoGeekPT 7693):**
 - *Terminal records in resolution*: a verified `terminal_owner` ends authority from its anchor time, ties included,
   permanently; a verified `terminal_incident` too, until an admitted recovery's successor is reached, without reopening
   the incident window; after that ordinary resolution governs, later rotations included; a record whose anchor is
@@ -19,8 +19,8 @@ terminality does there. The WG chose option (a): define it. Local branch on top 
 - *Finality of positions* (agreed in 7671) and the three-block recovery note are written in; the hold-scope OPEN is
   settled by (a).
 
-Files: `spec.diff` (vs b135281); `pq-key-binding-v1.terminal-resolution-vectors.json` (32 cases; three independent
-inputs: anchor evidence, signer authority, history completeness) with `terminal_resolution_check.py` (32/32, 13/13
+Files: `spec.diff` (vs b135281); `pq-key-binding-v1.terminal-resolution-vectors.json` (36 cases; three independent
+inputs: anchor evidence, signer authority, history completeness) with `terminal_resolution_check.py` (36/36, 15/15
 mutants); `pq-key-binding-v1.terminal-transfer-vectors.json` + `terminal_transfer_check.py` updated (case 10: an
 off-registry record is refuted, so it admits; 13/13, 8/8 mutants, two of them now about off-registry records);
 CONDITIONAL on signer option 2b: `pq-key-binding-v1.terminal-signer-2b-conditional-vectors.json` +
@@ -34,6 +34,8 @@ Pavlo's review (independent JS model 23/23, then 32/32 + 14/14) and babybluevipe
 unresolved-candidate rule.
 
 **After Pavlo's APPROVE_SCOPED on the resolution model (32/32, 13/13 in his JS model at 29836d5):** the terminal history is established by reading the registry chain at an authenticated finalized checkpoint the consumer states; the finality text no longer claims that the same checkpoint alone gives the same result (same checkpoint and same evidence do). Text only.
+
+**After CryptoGeekPT's 7693:** an identity whose subject names no registry has an empty terminal history (ordinary artifacts resolve normally; it can't issue terminal records); a checkpoint at block K covers artifacts strictly before K's timestamp, since registry-chain timestamps are non-decreasing but not necessarily strict (Arbitrum); the three-block recovery note is scoped to chain anchors. Four cases and two mutants added.
 
 Open and stipulated: which key authenticates an `agent_terminal` record (authority is an input); succession;
 finality of anchor times outside position comparisons.

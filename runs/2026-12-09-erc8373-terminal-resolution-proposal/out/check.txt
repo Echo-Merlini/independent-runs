@@ -27,10 +27,16 @@ OK  history_incomplete#1                     t=400  {"state": "unverifiable", "r
 OK  history_through_prior_state#0            t=250  {"state": "in_force", "binding": "g1"}
 OK  history_through_prior_state#1            t=400  {"state": "authority_revoked"}
 OK  history_through_prior_state#2            t=600  {"state": "unverifiable", "reason": "terminal_history_unverifiable"}
+OK  checkpoint_boundary#0                    t=499  {"state": "authority_revoked"}
+OK  checkpoint_boundary#1                    t=500  {"state": "unverifiable", "reason": "terminal_history_unverifiable"}
+OK  no_registry#0                            t=150  {"state": "in_force", "binding": "g0"}
+OK  no_registry#1                            t=400  {"state": "in_force", "binding": "g1"}
 OK  revocation_unchanged#0                   t=240  {"state": "in_force", "binding": "g1"}
 OK  revocation_unchanged#1                   t=260  {"state": "authority_revoked"}
 OK  revocation_unchanged#2                   t=400  {"state": "authority_revoked"}
-32/32 cases reproduced
+36/36 cases reproduced
+mutant killed: an artifact at exactly the checkpoint timestamp counted as covered
+mutant killed: an identity with no registry fails the history step
 mutant killed: incomplete terminal history ignored (fails open)
 mutant killed: prior verified state not used: established history read as incomplete
 mutant killed: a record the registry chain does not show is applied at its claimed time
