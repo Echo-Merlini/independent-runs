@@ -17,4 +17,6 @@ terminality does there. WG discussion (Pavlo, 9 Dec) chose option (a): define it
 
 **Revision (same day), after Pavlo's AGREE_WITH_CONDITIONS (independent JS model, 23/23):** later rotations after a recovery govern by the ordinary rule; a terminal record whose anchor proof cannot be obtained is an unresolved candidate (not in the history, applied nowhere, reported on every decision); an unreadable terminal history makes artifacts unverifiable, as admission step 1 does. Seven cases and five mutants added. Then, after Pavlo's 7681: a record the consumer has already verified stays in the history when its proof can't be re-fetched (two cases, one mutant).
 
+**Conditional on signer option 2b (not agreed):** `pq-key-binding-v1.terminal-signer-2b-conditional-vectors.json` + `terminal_signer_2b_check.py` (reuses `gate()` from the bundled, unchanged `terminal_transfer_check.py` at b135281). Positions from the eip7702-rescue attack run; S2 flips from refuse to admit under 2b, a PQ-signed retirement still refuses. 8/8, 3/3 mutants (`out/check-2b.txt`). Added after Pavlo (32/32 + 14/14 in his JS model) and babyblueviper supported it as a conditional vector.
+
 Open, and stipulated here: which key authenticates an `agent_terminal` record (authority is given per record); 

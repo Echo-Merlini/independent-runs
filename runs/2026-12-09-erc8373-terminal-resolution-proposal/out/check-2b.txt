@@ -1,0 +1,12 @@
+OK  [current] S2 stolen classical key anchors terminal_owner just before the rescue                        refuse refuted
+OK  [2b     ] S2 stolen classical key anchors terminal_owner just before the rescue                        admit  verified
+OK  [current] S2-pq the owner retires the identity with the binding's PQ key before the transfer           refuse refuted
+OK  [2b     ] S2-pq the owner retires the identity with the binding's PQ key before the transfer           refuse refuted
+OK  [current] S3 stolen classical key anchors terminal_owner after the rescue                              admit  verified
+OK  [2b     ] S3 stolen classical key anchors terminal_owner after the rescue                              admit  verified
+OK  [current] S4 defensive terminal_incident with the classical key before the rescue (2b leaves incidents unchanged) refuse refuted
+OK  [2b     ] S4 defensive terminal_incident with the classical key before the rescue (2b leaves incidents unchanged) refuse refuted
+8/8 checks reproduced (conditional on signer option 2b)
+mutant killed: 2b not applied: a classical-only terminal_owner still counts
+mutant killed: a PQ-signed terminal_owner refuted too
+mutant killed: 2b extended to terminal_incident
