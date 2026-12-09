@@ -5,7 +5,7 @@ cfd81683da2537ec8c382607c07553b07943b2870987093e49d3fd5ec84f3ce9  ./out/check.tx
 43ec5316d1f04f8b197f5a991f0275eac36eb73f9fdc7e858e99de9a9e578fae  ./pq-key-binding-v1.terminal-resolution-vectors.json
 26d895dfb5155ba2e388c0e7de113e569e0a304b3a2e8268362df965f41e7aad  ./pq-key-binding-v1.terminal-signer-2b-conditional-vectors.json
 84be1a838428b3cad279805379129f0993f3682bc9e039fa2f45197b286a3a62  ./pq-key-binding-v1.terminal-transfer-vectors.json
-0dc758eee75fcf1bfeb26a6859e15eff2daa739c72a555f70b627bb0f63778e8  ./spec.diff
+43fd172e87c3886aac97c6f4ee6dc0277bdd8263bc2b60ef789b2b9e6b2786e4  ./spec.diff
 bfde8c70d9fd25139cf517323669403e0fd35e2082e5b258d280531383437d2c  ./terminal_resolution_check.py
 baead87cf125e30541bc297503baaa5f34c2de30b752e52f1eb006e0fef8a0e4  ./terminal_signer_2b_check.py
 947858e37f625a03af58cb17e8cc6cc157073e9e0e9e108afa62932654ca4b7c  ./terminal_transfer_check.py
