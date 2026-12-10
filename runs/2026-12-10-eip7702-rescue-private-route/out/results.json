@@ -1,0 +1,97 @@
+[
+  {
+    "name": "mainnet default private route is Flashbots Protect",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "no public `cast send` of the rescue anywhere in the plan",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "auth signed for the EOA's current nonce (sponsor-sent)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "rescue tx uses the sponsor nonce after the deploy",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "step 3 is mktx (build offline), step 5 publishes to the private route",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "unknown chain: no default route, placeholder + do-not-fall-back note",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "empty ids refused",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "R1 delegate deployed where the plan predicted",
+    "ok": true,
+    "detail": "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+  },
+  {
+    "name": "R1 step 3 builds the signed type-4 tx with no RPC reachable",
+    "ok": true,
+    "detail": "0x04f90152…"
+  },
+  {
+    "name": "R1 step 4 says FRESH",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "R1 step 6: receipt ok and token at SAFE",
+    "ok": true,
+    "detail": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc"
+  },
+  {
+    "name": "R1 EOA now delegated to the rescue delegate",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "R2 step 4 says STALE after the attacker's tx",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "R2 re-plan keeps the delegate and sponsor nonce, bumps the auth nonce",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "R2 step 4 FRESH after re-signing",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "R2 rescue lands after re-signing",
+    "ok": true,
+    "detail": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc"
+  },
+  {
+    "name": "R3 stale tx sent anyway: status 0 (a revert-protected route would not include it)",
+    "ok": true,
+    "detail": "tx 0x23747193… status 0x0"
+  },
+  {
+    "name": "R3 token NOT at SAFE",
+    "ok": true,
+    "detail": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+  },
+  {
+    "name": "R3 EOA still delegated to the sweeper",
+    "ok": true,
+    "detail": ""
+  }
+]
