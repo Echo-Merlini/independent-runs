@@ -1,0 +1,119 @@
+Compiling 6 files with Solc 0.8.25
+Solc 0.8.25 finished in 66.61s
+Compiler run successful!
+
+Ran 4 tests for test/Controls.t.sol:ControlsTest
+[PASS] test_boundContentAndDisclosures() (gas: 3751584)
+[PASS] test_extensionField() (gas: 3103967)
+[PASS] test_missingTargetIsUnbound() (gas: 1537042)
+[PASS] test_retargetWithoutNewSignature() (gas: 1600163)
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 69.82ms (69.29ms CPU time)
+
+Ran 4 tests for test/Core.t.sol:CoreTest
+[PASS] test_authenticDeny() (gas: 2343407)
+Logs:
+  escrow raw signer: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+  artifact raw signer: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+  signed intended_verifier: eip155:1:0x6666666666666666666666666666666666666666
+  actual inner destination: 0x6666666666666666666666666666666666666666
+  proof keccak: 0x49404566d038f80e0b6ecac06373e6483b161e5048eac46518f68bd67a9e14b4
+  diagnose (0=verified,1=wrong instance): 0
+  inner diagnosis: VERIFIED_BOUND
+  inner valid (1/0): 1
+  outer valid (1/0): 1
+  outer returned verificationDigest: 0x1338c89d00373f1835a9b9015fc5e2605f513e6514fa4e6c4223d05c31a6b789
+  submission accepted (1/0): 1
+  stored verdict (0=empty if rev 0,1=ALLOW,2=DENY): 2
+  stored revision: 1
+  stored verdict readback: DENY
+  release caller (prank): 0x2222222222222222222222222222222222222222
+  release success (1/0): 0
+  measured sink.calls: 0
+  consumed (1/0): 0
+  execution events: 0
+  release refusal: VerdictDenied()
+  release revert data: 0xe2d8f251
+
+[PASS] test_boundAllow() (gas: 2571405)
+Logs:
+  escrow raw signer: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+  artifact raw signer: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+  signed intended_verifier: eip155:1:0x6666666666666666666666666666666666666666
+  actual inner destination: 0x6666666666666666666666666666666666666666
+  proof keccak: 0x61c3516a85061c488fd41dc9033b27a496508dec7183d890a044f5b5cdc73483
+  diagnose (0=verified,1=wrong instance): 0
+  inner diagnosis: VERIFIED_BOUND
+  inner valid (1/0): 1
+  outer valid (1/0): 1
+  outer returned verificationDigest: 0x33b949dac6e2fa4533dfad24cce357442988159fabff52a57ab09c3f8d59dc7a
+  submission accepted (1/0): 1
+  stored verdict (0=empty if rev 0,1=ALLOW,2=DENY): 1
+  stored revision: 1
+  stored verdict readback: ALLOW
+  executedActionHash: 0x7deb9b233b3eb2727b76cd222f6a492f8ef1dd04d16e038d80d025fa122f3a46
+  release caller (prank): 0x2222222222222222222222222222222222222222
+  release success (1/0): 1
+  measured sink.calls: 1
+  consumed (1/0): 1
+  execution events: 1
+  sink recipient: 0x3333333333333333333333333333333333333333
+  sink token: 0x4444444444444444444444444444444444444444
+  sink amount: 1000000000
+  second release refusal: AlreadyConsumed()
+  second release revert data: 0x6f47ab5f
+
+[PASS] test_freshBindingToB() (gas: 2589150)
+Logs:
+  escrow raw signer: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+  artifact raw signer: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+  signed intended_verifier: eip155:1:0x7777777777777777777777777777777777777777
+  actual inner destination: 0x7777777777777777777777777777777777777777
+  proof keccak: 0x734ff254131ac048aa259f2d4d671f33bb633a88475a75759ffb51e209041c6d
+  diagnose (0=verified,1=wrong instance): 0
+  inner diagnosis: VERIFIED_BOUND
+  inner valid (1/0): 1
+  outer valid (1/0): 1
+  outer returned verificationDigest: 0x4df5b94e2774690f801c9428308fbb53b839ec91dfdccffe5a3b2acee4ab65f6
+  submission accepted (1/0): 1
+  stored verdict (0=empty if rev 0,1=ALLOW,2=DENY): 1
+  stored revision: 1
+  stored verdict readback: ALLOW
+  executedActionHash: 0x7deb9b233b3eb2727b76cd222f6a492f8ef1dd04d16e038d80d025fa122f3a46
+  release caller (prank): 0x2222222222222222222222222222222222222222
+  release success (1/0): 1
+  measured sink.calls: 1
+  consumed (1/0): 1
+  execution events: 1
+  sink recipient: 0x3333333333333333333333333333333333333333
+  sink token: 0x4444444444444444444444444444444444444444
+  sink amount: 1000000000
+  second release refusal: AlreadyConsumed()
+  second release revert data: 0x6f47ab5f
+
+[PASS] test_sameProofAtOtherInstance() (gas: 2260588)
+Logs:
+  escrow raw signer: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+  artifact raw signer: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8
+  signed intended_verifier: eip155:1:0x6666666666666666666666666666666666666666
+  actual inner destination: 0x7777777777777777777777777777777777777777
+  proof keccak: 0x61c3516a85061c488fd41dc9033b27a496508dec7183d890a044f5b5cdc73483
+  diagnose (0=verified,1=wrong instance): 1
+  inner diagnosis: REFUTED_WRONG_INSTANCE
+  inner valid (1/0): 0
+  outer valid (1/0): 0
+  outer returned verificationDigest: 0x523d867831509460a0deee4838864a7c6c7e7761ac38ea2a4bc555454c6e2c5f
+  submission accepted (1/0): 0
+  stored verdict (0=empty if rev 0,1=ALLOW,2=DENY): 0
+  stored revision: 0
+  stored verdict readback: EMPTY
+  release caller (prank): 0x2222222222222222222222222222222222222222
+  release success (1/0): 0
+  measured sink.calls: 0
+  consumed (1/0): 0
+  execution events: 0
+  release refusal: NoRecord()
+  release revert data: 0x3a991375
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 63.51ms (62.89ms CPU time)
+
+Ran 2 test suites in 134.88ms (133.34ms CPU time): 8 tests passed, 0 failed, 0 skipped (8 total tests)

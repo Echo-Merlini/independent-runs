@@ -1,0 +1,10 @@
+8cf11dfb693005171077b2a515884405252892ac8d8d2c614e4d0e99af559255  ./README.md
+5be808464e11254d86880841fc13beea126df68eacacc94fcae8a63c68f0718a  ./evidence/environment.log
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  ./evidence/exit-code.txt
+210f6d67c7c777a618030b2627b18416e6afd8619611569dd9b7d3fafa8b51d3  ./evidence/fixtures-after.log
+210f6d67c7c777a618030b2627b18416e6afd8619611569dd9b7d3fafa8b51d3  ./evidence/fixtures-before.log
+f3fb8cd939186ae46e0dff81ae4d364c037f74f922104f31090644b1984d59b7  ./evidence/forge-test.log
+50ee1bd8dcb2877b0f64d26b7d18e8b844bae33735b5b2e999545c414a7d9be2  ./mutants/deny-ignored-at-release.diff
+72832d6ba5301b6d95e3dc5f16b81a22d147536da07fe6c343b42065c20f6686  ./mutants/instance-check-removed.diff
+c203d7dff2d5cee5b6fad165fd5b3a5ce6b46fad266e38bc98099c7e3febc1a9  ./run.sh
+75f4e9621eb378616bdd38f6f05b9f19cdd7d00d39ee3e596e5abf5a217b4520  ./unshare-standin.sh

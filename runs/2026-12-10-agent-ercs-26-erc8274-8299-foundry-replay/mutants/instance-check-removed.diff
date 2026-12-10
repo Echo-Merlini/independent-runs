@@ -1,0 +1,6 @@
+--- src/Inner.sol
++++ src/Inner.sol
+@@ line 201 @@
+-        if (!bound) return (WRONG_INSTANCE, 1);
++        // MUTANT: instance check removed
+# Result: 7 passed, 1 failed — [FAIL: unexpected diagnostic] test_sameProofAtOtherInstance()

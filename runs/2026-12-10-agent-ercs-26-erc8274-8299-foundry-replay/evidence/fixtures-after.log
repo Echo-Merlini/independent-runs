@@ -1,0 +1,9 @@
+ERC8274-ERC8299-Foundry-Auftrag.md: OK
+vectors.json: OK
+erc8274-calls.json: OK
+generate_vectors.py: OK
+check_vectors.py: OK
+check_abi.py: OK
+check_ethers.cjs: OK
+f313bf571d380be8e5ca2b9d09b5de67e6559be73a4fd99f088e09351389f878  fixtures/vectors.json
+90a4062cfb0ef0c43430a9c05affc85545777c2309b531c1b5d570fb9749d9e2  fixtures/erc8274-calls.json

@@ -1,0 +1,6 @@
+--- src/Compose.sol
++++ src/Compose.sol
+@@ line 194 @@
+-        if (storedVerdict == 2) revert VerdictDenied();
++        // MUTANT: DENY ignored at release
+# Result: 7 passed, 1 failed — [FAIL: specific refusal reason] test_authenticDeny()

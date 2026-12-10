@@ -1,0 +1,15 @@
+UTC 2026-12-10T19:17:44Z
+forge Version: 1.7.1
+Commit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8
+Build Timestamp: 2026-05-08T08:41:30.980047569Z (1778229690)
+Build Profile: dist
+solc, the solidity compiler commandline interface
+Version: 0.8.25+commit.b61c2a91.Linux.g++
+0f9e805470346d411f6bb78a8473eeefbe19bc9aae70c49f8cdd49b8abceb900  /usr/local/bin/forge
+c42aada7a52057ddbed93ec011235e256c564c440b68dbaac5ae482babbb3d6d  /tools/solc-0.8.25
+Linux x86_64
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+  sit0:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+Iface	Destination	Gateway 	Flags	RefCnt	Use	Metric	Mask		MTU	Window	IRTT                                                       
