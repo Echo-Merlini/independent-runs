@@ -1,0 +1,150 @@
+{
+  "keys_note": "fresh throwaway keys, chain 31337 only",
+  "eoa": "0xFf2A2D485e379f71571633004423f71eF3B30eEb",
+  "safe": "0xB02A446f6863B5d14F003B30c50d202e81E7C962",
+  "sponsor": "0x478f4fC28127A7f36F654F14B2342fCd2777106b",
+  "wrap": "0x6e0ac2A6e1D201885cc2A0b084F44114C1ea0373",
+  "mutant": "0xE1D8F5737328c7fEFd52Bcc949CCC6925eF08dB7",
+  "results": [
+    {
+      "name": "local chain id is 31337 (no mainnet-valid signatures)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "recorded sweeper bytecode has the recorded hash",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "real sweeper bytecode installed at its own address",
+      "ok": true,
+      "detail": "7585 bytes"
+    },
+    {
+      "name": "setup: test EOA owns ids 1,2 and is delegated to the real sweeper",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "S0 rescue calldata to the swept EOA: success, empty return",
+      "ok": true,
+      "detail": "0x"
+    },
+    {
+      "name": "S0 junk calldata 0xdeadbeef: success, empty return (permissive fallback)",
+      "ok": true,
+      "detail": "0x"
+    },
+    {
+      "name": "S0 the sweeper's own 0x8feb1b8b from a non-owner: reverts",
+      "ok": true,
+      "detail": "Error: server returned an error response: error code 3: execution reverted, data"
+    },
+    {
+      "name": "S0 matches the recorded mainnet eth_calls on the CASE.md EOA (rescue 0x, junk 0x, 0x8feb1b8b reverts)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "plan: type-4 tx goes to RescueChecker, not to the EOA",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "plan: delegate at sponsor nonce 0, checker at 1, rescue tx at 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "plan: no public `cast send` of the rescue anywhere",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1 step 1 deployed delegate and checker where the plan predicted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1 step 3 built the signed type-4 tx with no RPC reachable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1 step 4 says FRESH",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R1 status 1 and ids 1,2 at SAFE",
+      "ok": true,
+      "detail": "0xb02a446f6863b5d14f003b30c50d202e81e7c962,0xb02a446f6863b5d14f003b30c50d202e81e7c962"
+    },
+    {
+      "name": "R1 EOA now delegated to the rescue delegate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R2 step 4 says STALE after the attacker's tx",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R2 OLD route, stale: status 1 (a revert-dropping relay would include it)",
+      "ok": true,
+      "detail": "status 0x1, gas 47210"
+    },
+    {
+      "name": "R2 OLD route, stale: nothing moved, EOA still on the sweeper",
+      "ok": true,
+      "detail": "0xff2a2d485e379f71571633004423f71ef3b30eeb,0xff2a2d485e379f71571633004423f71ef3b30eeb"
+    },
+    {
+      "name": "R3 step 4 says STALE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R3 NEW route, stale: status 0 (a revert-dropping relay would not include it)",
+      "ok": true,
+      "detail": "status 0x0"
+    },
+    {
+      "name": "R3 nothing moved",
+      "ok": true,
+      "detail": "0xff2a2d485e379f71571633004423f71ef3b30eeb,0xff2a2d485e379f71571633004423f71ef3b30eeb"
+    },
+    {
+      "name": "R3 simulation names the reason: NotRescued(1, eoa)",
+      "ok": true,
+      "detail": "Error: server returned an error response: error code 3: execution reverted: custom error 0x8afb5966: 00000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "R4 mutant (no ownerOf check) is killed: stale tx lands with status 1, nothing moved",
+      "ok": true,
+      "detail": "status 0x1"
+    },
+    {
+      "name": "R5 STALE detected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R5 re-plan keeps delegate, checker and sponsor nonce; auth nonce +1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R5 FRESH after re-signing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R5 rescue lands: status 1, ids at SAFE",
+      "ok": true,
+      "detail": "0xb02a446f6863b5d14f003b30c50d202e81e7c962,0xb02a446f6863b5d14f003b30c50d202e81e7c962"
+    }
+  ]
+}

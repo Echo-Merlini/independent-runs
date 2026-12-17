@@ -1,0 +1,5 @@
+eoa code @25386504: 0xef01003ae1f70cf6da80955936f5599d103fcf62162d10
+eth_call to EOA @25386504 from 0x…dEaD data 0xddc8685b: 0x
+eth_call to EOA @25386504 from 0x…dEaD data 0xdeadbeef: 0x
+eth_call to EOA @25386504 from 0x…dEaD data 0x8feb1b8b: Error: server returned an error response: error code 3: execution reverted, data: "0x"
+source: https://eth.drpc.org, 2026-12-17T09:05:01Z

@@ -1,0 +1,30 @@
+PASS local chain id is 31337 (no mainnet-valid signatures)
+PASS recorded sweeper bytecode has the recorded hash
+PASS real sweeper bytecode installed at its own address  7585 bytes
+PASS setup: test EOA owns ids 1,2 and is delegated to the real sweeper
+PASS S0 rescue calldata to the swept EOA: success, empty return  0x
+PASS S0 junk calldata 0xdeadbeef: success, empty return (permissive fallback)  0x
+PASS S0 the sweeper's own 0x8feb1b8b from a non-owner: reverts  Error: server returned an error response: error code 3: execution reverted, data
+PASS S0 matches the recorded mainnet eth_calls on the CASE.md EOA (rescue 0x, junk 0x, 0x8feb1b8b reverts)
+PASS plan: type-4 tx goes to RescueChecker, not to the EOA
+PASS plan: delegate at sponsor nonce 0, checker at 1, rescue tx at 2
+PASS plan: no public `cast send` of the rescue anywhere
+PASS R1 step 1 deployed delegate and checker where the plan predicted
+PASS R1 step 3 built the signed type-4 tx with no RPC reachable
+PASS R1 step 4 says FRESH
+PASS R1 status 1 and ids 1,2 at SAFE  0xb02a446f6863b5d14f003b30c50d202e81e7c962,0xb02a446f6863b5d14f003b30c50d202e81e7c962
+PASS R1 EOA now delegated to the rescue delegate
+PASS R2 step 4 says STALE after the attacker's tx
+PASS R2 OLD route, stale: status 1 (a revert-dropping relay would include it)  status 0x1, gas 47210
+PASS R2 OLD route, stale: nothing moved, EOA still on the sweeper  0xff2a2d485e379f71571633004423f71ef3b30eeb,0xff2a2d485e379f71571633004423f71ef3b30eeb
+PASS R3 step 4 says STALE
+PASS R3 NEW route, stale: status 0 (a revert-dropping relay would not include it)  status 0x0
+PASS R3 nothing moved  0xff2a2d485e379f71571633004423f71ef3b30eeb,0xff2a2d485e379f71571633004423f71ef3b30eeb
+PASS R3 simulation names the reason: NotRescued(1, eoa)  Error: server returned an error response: error code 3: execution reverted: custom error 0x8afb5966: 00000000000000000000000000000000000000000000000000000000000
+PASS R4 mutant (no ownerOf check) is killed: stale tx lands with status 1, nothing moved  status 0x1
+PASS R5 STALE detected
+PASS R5 re-plan keeps delegate, checker and sponsor nonce; auth nonce +1
+PASS R5 FRESH after re-signing
+PASS R5 rescue lands: status 1, ids at SAFE  0xb02a446f6863b5d14f003b30c50d202e81e7c962,0xb02a446f6863b5d14f003b30c50d202e81e7c962
+
+28/28 checks passed
