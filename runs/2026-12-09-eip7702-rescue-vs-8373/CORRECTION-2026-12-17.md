@@ -12,6 +12,9 @@
 2. **S2 and S4 are superseded by ERC-8373's terminal-record signer rule** (ethereum/ERCs #2361, which replaced
    #2339). S2 assumed #2339's candidate rule, under which a `terminal_owner` anchored by the owner before the transfer
    is entitled. Under #2361 a `terminal_owner` counts only with a valid signature by the PQ key of the identity's tip
-   at the record's position, so the stolen classical key alone is refuted and the identity is not dead for SAFE.
-   S4 (classical-only `terminal_incident`, no fleet recovery route) is refuted under #2361 too. The positions from this
-   run are reused, with those expectations, in `assets/erc-8373/pq-key-binding-v1.terminal-signer-vectors.json`.
+   at the record's position, so the stolen key's record is refuted and the identity is not dead for SAFE. A
+   classical-only `terminal_incident` with no fleet recovery route is refuted as well. So **S2 and S4 flip from
+   refuse / refuted to admit / verified** for SAFE's successor binding. The positions from this run are reused in
+   `assets/erc-8373/pq-key-binding-v1.terminal-signer-vectors.json` (at #2361 head `d7dc61d9`): S2 and S4 expect
+   admit / verified; the variants where the record is signed by the binding's PQ key (S2-pq, S4-pq) refuse, and a
+   classical-only incident under a fleet recovery route (S4-route) refuses until a fleet recovery is presented.
