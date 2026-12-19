@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /projects/F202600071INOVIAVERTICECRIATIVO/stage-c/EthLib/.venv/bin/python
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: /projects/F202600071INOVIAVERTICECRIATIVO/stage-c/EthLib
+configfile: pyproject.toml
+plugins: hypothesis-6.168.5, xdist-3.8.0
+collecting ... collected 39 items
+
+bindings/python/tests/sphincs/test_key_gen.py::test_known_answer PASSED  [  2%]
+bindings/python/tests/sphincs/test_key_gen.py::test_committed_known_answer PASSED [  5%]
+bindings/python/tests/sphincs/test_key_gen.py::test_zero_seed PASSED     [  7%]
+bindings/python/tests/sphincs/test_key_gen.py::test_short_seed PASSED    [ 10%]
+bindings/python/tests/sphincs/test_key_gen.py::test_long_seed PASSED     [ 12%]
+bindings/python/tests/sphincs/test_key_gen.py::test_pk_seed PASSED       [ 15%]
+bindings/python/tests/sphincs/test_sign.py::test_known_answer PASSED     [ 17%]
+bindings/python/tests/sphincs/test_sign.py::test_committed_known_answer PASSED [ 20%]
+bindings/python/tests/sphincs/test_sign.py::test_zero_message PASSED     [ 23%]
+bindings/python/tests/sphincs/test_sign.py::test_zero_seed PASSED        [ 25%]
+bindings/python/tests/sphincs/test_sign.py::test_short_message PASSED    [ 28%]
+bindings/python/tests/sphincs/test_sign.py::test_short_seed PASSED       [ 30%]
+bindings/python/tests/sphincs/test_verify.py::test_layout_fills_signature PASSED [ 33%]
+bindings/python/tests/sphincs/test_verify.py::test_valid[sign_known_answer-key_gen_known_answer-\x03\n\x11\x18\x1f&-4;BIPW^elsz\x81\x88\x8f\x96\x9d\xa4\xab\xb2\xb9\xc0\xc7\xce\xd5\xdc] PASSED [ 35%]
+bindings/python/tests/sphincs/test_verify.py::test_valid[sign_zero_message-key_gen_known_answer-\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00] PASSED [ 38%]
+bindings/python/tests/sphincs/test_verify.py::test_valid[sign_zero_seed-key_gen_zero_seed-\x03\n\x11\x18\x1f&-4;BIPW^elsz\x81\x88\x8f\x96\x9d\xa4\xab\xb2\xb9\xc0\xc7\xce\xd5\xdc] PASSED [ 41%]
+bindings/python/tests/sphincs/test_verify.py::test_zeroed_top_last_sibling PASSED [ 43%]
+bindings/python/tests/sphincs/test_verify.py::test_zeroed_fors_secret PASSED [ 46%]
+bindings/python/tests/sphincs/test_verify.py::test_wrong_message PASSED  [ 48%]
+bindings/python/tests/sphincs/test_verify.py::test_tampered_randomizer PASSED [ 51%]
+bindings/python/tests/sphincs/test_verify.py::test_tampered_fors[secret-16] PASSED [ 53%]
+bindings/python/tests/sphincs/test_verify.py::test_tampered_fors[path_node-32] PASSED [ 56%]
+bindings/python/tests/sphincs/test_verify.py::test_tampered[counter-0-bottom-4240] PASSED [ 58%]
+bindings/python/tests/sphincs/test_verify.py::test_tampered[counter-0-middle-5396] PASSED [ 61%]
+bindings/python/tests/sphincs/test_verify.py::test_tampered[counter-0-top-6552] PASSED [ 64%]
+bindings/python/tests/sphincs/test_verify.py::test_tampered[chain_value-4-bottom-4240] PASSED [ 66%]
+bindings/python/tests/sphincs/test_verify.py::test_tampered[chain_value-4-middle-5396] PASSED [ 69%]
+bindings/python/tests/sphincs/test_verify.py::test_tampered[chain_value-4-top-6552] PASSED [ 71%]
+bindings/python/tests/sphincs/test_verify.py::test_tampered[sibling-1028-bottom-4240] PASSED [ 74%]
+bindings/python/tests/sphincs/test_verify.py::test_tampered[sibling-1028-middle-5396] PASSED [ 76%]
+bindings/python/tests/sphincs/test_verify.py::test_tampered[sibling-1028-top-6552] PASSED [ 79%]
+bindings/python/tests/sphincs/test_verify.py::test_tampered_top_last_sibling PASSED [ 82%]
+bindings/python/tests/sphincs/test_verify.py::test_wrong_pk_seed PASSED  [ 84%]
+bindings/python/tests/sphincs/test_verify.py::test_wrong_root PASSED     [ 87%]
+bindings/python/tests/sphincs/test_verify.py::test_other_key PASSED      [ 89%]
+bindings/python/tests/sphincs/test_verify.py::test_short_public_key PASSED [ 92%]
+bindings/python/tests/sphincs/test_verify.py::test_short_message PASSED  [ 94%]
+bindings/python/tests/sphincs/test_verify.py::test_short_signature PASSED [ 97%]
+bindings/python/tests/sphincs/test_verify.py::test_long_signature PASSED [100%]
+
+============================= 39 passed in 13.84s ==============================

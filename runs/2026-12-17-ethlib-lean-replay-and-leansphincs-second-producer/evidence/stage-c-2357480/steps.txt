@@ -1,0 +1,20 @@
+== lake-env start 2026-12-17T12:48:14Z
+== lake-env exit 0 2026-12-17T12:49:50Z
+== build-lib start 2026-12-17T12:49:50Z
+== build-lib exit 0 2026-12-17T12:50:00Z
+== build-exports start 2026-12-17T12:50:00Z
+== build-exports exit 0 2026-12-17T12:50:06Z
+== uv-sync start 2026-12-17T12:50:06Z
+== uv-sync exit 0 2026-12-17T12:50:44Z
+== pytest-sphincs start 2026-12-17T12:50:44Z
+== pytest-sphincs exit 0 2026-12-17T12:51:00Z
+pytest exit 0
+status lines after pytest: 0
+sphincs SHA256SUMS exit 0
+inputs check exit 0
+producer a exit 0 stderr_bytes 0 cmp-vs-out-a1 0
+producer b exit 0 stderr_bytes 0 cmp-vs-out-b1 0
+producer b2 exit 0 stderr_bytes 0 cmp-vs-out-b2v 0
+producer b3 exit 0 stderr_bytes 0 cmp-vs-out-b3 0
+negative exit 1 (want 1); diff lines 2 (want 2)
+end 2026-12-17T12:52:25Z

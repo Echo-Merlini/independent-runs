@@ -1,0 +1,27 @@
+verify-expect role-A0-genesis-possession result=true
+verify-expect role-A1-rotation-continuity result=true
+verify-expect role-A1-rotation-possession result=true
+verify-expect role-A2-rotation-continuity result=true
+verify-expect role-B1-rotation-possession result=true
+verify-expect role-B2-recovery-possession result=true
+verify-expect role-C0-genesis-possession result=true
+verify-expect role-CR-revocation-authorization result=true
+verify-expect role-A0-companion result=true
+verify-expect role-B1-terminal-owner result=true
+verify-expect role-neg-A0-untagged result=false
+verify-expect ctl-neg-A0-untagged result=true
+verify-expect role-neg-A0-no-separator result=false
+verify-expect ctl-neg-A0-no-separator result=true
+verify-expect role-neg-B1-terminal-untagged result=false
+verify-expect ctl-neg-B1-terminal-untagged result=true
+verify-expect role-neg-A0-other-key result=false
+verify-expect ctl-neg-A0-other-key result=true
+verify-expect der-swapped-pk-order result=false
+verify-expect der-sig-short result=wrong_length(7739)
+verify-expect der-sig-long result=wrong_length(7741)
+verify-expect der-sig-bitflip result=false
+verify-expect der-verifier-forgot-tag result=false
+verify-expect der-A2-continuity-under-new-key result=false
+verify-expect der-B1-mldsa-sig-as-leansphincs result=wrong_length(3309)
+verify-expect der-A1-continuity-under-possession-key result=false
+done 26

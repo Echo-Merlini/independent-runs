@@ -1,0 +1,4 @@
+inputs check exit 0
+producer b4 exit 0 stderr_bytes 0 last: done 45
+negative exit 1 (want 1); diff lines 2 (want 2)
+status lines after: 0
