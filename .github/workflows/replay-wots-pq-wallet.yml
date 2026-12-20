@@ -1,0 +1,57 @@
+# Independent replay of web3from2distribution-source/wots-post-quantum-evm-wallet (ERC-8373 Magicians thread, post #64)
+# at 8a2cf0a0, on a throwaway GitHub-hosted VM. No secrets; read-only token; third-party code never runs on our machines.
+name: replay-wots-pq-wallet
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PIN: 8a2cf0a096004a09d095c47980f71e53d2ea6d1c
+    steps:
+      - name: Fetch the repo at the pinned commit (no credentials) and hash every file
+        run: |
+          git init -q w && cd w
+          git -c credential.helper= fetch -q --depth 1 https://github.com/web3from2distribution-source/wots-post-quantum-evm-wallet.git $PIN
+          git checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$PIN" && echo "HEAD $PIN"
+          git ls-files -z | xargs -0 sha256sum | tee ../input.sha256
+          echo "lib/ present: $(test -d lib && echo yes || echo no); .gitmodules: $(test -f .gitmodules && echo yes || echo no)"
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with:
+          version: v1.11.0
+      - name: Refuse FFI, filesystem and environment cheatcodes
+        run: |
+          cd w
+          if grep -rn -E 'vm\.(ffi|tryFfi|readFile|readLine|writeFile|writeLine|removeFile|readDir|envString|envUint|envAddress|envBytes|envOr|setEnv)|ffi *= *true' src test foundry.toml; then echo "REFUSED"; exit 1; fi
+          echo "none found"
+      - name: Dependencies (the repo does not pin them; chosen here and recorded)
+        run: |
+          cd w && mkdir -p lib
+          git -c credential.helper= clone -q --depth 1 --branch v1.18.0 https://github.com/foundry-rs/forge-std.git lib/forge-std
+          git -c credential.helper= clone -q --depth 1 --branch v5.7.0 https://github.com/OpenZeppelin/openzeppelin-contracts.git lib/openzeppelin-contracts
+          for d in lib/*; do echo "$d $(git -C $d describe --tags) $(git -C $d rev-parse HEAD)"; done | tee ../deps.txt
+      - name: forge test (whole suite)
+        run: |
+          cd w && forge --version | tee ../forge-version.txt
+          forge test -vv 2>&1 | tee ../test.log; echo "exit ${PIPESTATUS[0]}" | tee -a ../test.log
+          grep -E "^Ran [0-9]+ test suites|passed;|failed;" ../test.log | tail -6
+      - name: Mutant control (remove the key rotation in validateUserOp; rotation tests must fail)
+        run: |
+          cd w
+          L='        currentWotsPkHash = nextPkHash;'
+          test "$(grep -cxF "$L" src/DBPreceptPQWallet.sol)" = 1
+          sed -i "s|^        currentWotsPkHash = nextPkHash;$|        // mutant: rotation removed|" src/DBPreceptPQWallet.sol
+          git diff --stat
+          forge test -vv --match-path test/DBPreceptPQWallet.t.sol 2>&1 | tee ../mutant.log || true
+          echo "failing tests under the mutant:"; grep -E "^\[FAIL" ../mutant.log | sed 's/:.*//' | tee ../mutant-failed.txt
+          grep -q "test_07_ReusedWotsKeyIsRejectedAfterRotation" ../mutant-failed.txt && grep -q "test_18_TwoDifferentSpendOpsSameKeySecondRejected" ../mutant-failed.txt && echo "CONTROL OK: rotation tests catch the mutant"
+          git checkout -q -- src
+      - name: Summary
+        if: always()
+        run: |
+          for f in deps.txt forge-version.txt; do echo "== $f"; cat $f 2>/dev/null; done
+          echo "== suites"; grep -E "Suite result|^Ran " test.log 2>/dev/null
+          sha256sum input.sha256 deps.txt forge-version.txt test.log mutant.log 2>/dev/null
