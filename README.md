@@ -17,4 +17,19 @@ Each run lives in its own dated folder, pinned to the exact commits it read, wit
 | [`runs/2026-12-07-erc8547-pavlo-phase4-corpus-check`](runs/2026-12-07-erc8547-pavlo-phase4-corpus-check) | Coverage check of pipavlo82's ERC-8547 Phase 4 authority oracle @0c054d7: what its 18/18 can fail. Two mutants survive (anchor-time and current authority are never compared); the fixtures have no owner history; 6 of 18 declared ids are executed. Values agree with ours wherever both test the same shape. |
 | [`runs/2026-12-07-erc8373-companion-nostr-vector`](runs/2026-12-07-erc8373-companion-nostr-vector) | ERC-8373 (ethereum/ERCs#2332): one real companion over a Nostr event id, signed by the in-force ML-DSA-65 key of a published, testnet-anchored agent binding. 11 checks offline, 4 negatives, 5 vector mutants caught. |
 
+## Reports filed upstream, and corrections
+
+Problems we hit while re-running other people's checks, reported to their repositories, with later corrections. Before filing, the evidence for each was hashed into a manifest and timestamped with OpenTimestamps. The manifests and stamps are in [`reports/`](reports); the files they list are kept by us and available on request. The stamps aren't Bitcoin-confirmed yet (`ots upgrade` pending).
+
+| Filed | Report | What | Status | Evidence manifest (sha256) |
+|---|---|---|---|---|
+| 20 Dec 2026 | [leanprover-community/mathlib4#47606](https://github.com/leanprover-community/mathlib4/issues/47606) | `lake exe cache get` at `56a00585`: the `.olean.private` / `.ilean` files of 10 modules differ from a source build; three source builds, aarch64 included, are byte-identical to each other. | open | [`d99b9cfc…e083`](reports/2026-12-20-rattle-mathlib-flashprove) |
+| 20 Dec 2026 | [anthropics/rattle#385](https://github.com/anthropics/rattle/issues/385) | AnTT Mathlib targets: Mathlib's public cache gives 532,619 and stops `client` / `held` at the roots guard; a source build gives the published table. | open | [`d99b9cfc…e083`](reports/2026-12-20-rattle-mathlib-flashprove) |
+| 20 Dec 2026 | [anthropics/FlashProve#8](https://github.com/anthropics/FlashProve/issues/8) | `requirements.txt`: `certifi==2026.10.19.post1` isn't on PyPI, and the numpy hashes cover x86_64 only. | open | [`d99b9cfc…e083`](reports/2026-12-20-rattle-mathlib-flashprove) |
+| 21 Dec 2026 | [anthropics/rattle#1542](https://github.com/anthropics/rattle/issues/1542) | `check.py` workers write self-imports, and `held` ends with no verdict. | open; fix proposed in [#1554](https://github.com/anthropics/rattle/pull/1554) | [`2008a6d9…c428`](reports/2026-12-20-rattle-python314) |
+
+**Correction, 22 Dec 2026 ([#1542](https://github.com/anthropics/rattle/issues/1542#issuecomment-7945926543), [rattle-arm#3](https://github.com/jiayaoqijia/rattle-arm/issues/3#issuecomment-7945925896)).** We wrote that any Linux machine with Python 3.14 would hit #1542, and that macOS's `spawn` start method was likely affected too. Both were too broad. The cause is CPython [gh-143706](https://docs.python.org/3.14/whatsnew/changelog.html#python-3-14-3-final): `sys.argv` was empty while `__main__` was imported in forkserver workers. The regression came in with 3.13.8 and 3.14.1 and was fixed in 3.14.3. Our failing run used 3.14.2. @kvnloo's tests showed that `spawn` on 3.14.2 and both start methods on 3.14.3 write the same files as the parent process.
+
+The runs behind these reports used Deucalion (x86_64 and aarch64 A64FX); the credit line is in each report.
+
 License: CC0-1.0.

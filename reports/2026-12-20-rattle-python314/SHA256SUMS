@@ -1,0 +1,20 @@
+141fb7964558cc5b1a3c1abdd3e379b81d7dfdf8e085852e2e7220687f95330e  runs/wp3a-aarch64-lnt8-2366016/work-held/tree/src/Support/Init/Prelude.antt
+243ee1f14c2e962a7f14c89339d1ba784dd315195225d276094f82839d1aad15  runs/wp1c-x86-2365935/work-held/tree/src/Support/Init/Prelude.antt
+a0f44ebc3bb4351df3d0f02502bd98b3c63c8d90bb1e6e629b8f82e6079f31c6  runs/wp3a-aarch64-lnt8-2366016/work-held/out/draft/Support.Init.Prelude.jsonl
+a0f44ebc3bb4351df3d0f02502bd98b3c63c8d90bb1e6e629b8f82e6079f31c6  runs/wp1c-x86-2365935/work-held/out/draft/Support.Init.Prelude.jsonl
+bbb15478271e07597476aa6e51b69c2096efba69cf11bb8677c18f7b200abbfe  runs/wp3a-aarch64-lnt8-2366016/held.log
+f7aa598ab445bfe2883b723acce0219b2c22447b8359a8ee92fb952b376b83b2  runs/wp3a-aarch64-lnt8-2366016/steps.txt
+57e7ce205ce14823c0b9a89f9ef4583cda42c1f28e22fd56074e2c7627b2636a  runs/wp1c-x86-2365935/held.log
+c355db3fae9875af64d4a5e140920b07bd64de92eeeccbd5e4b22f4638457fc0  runs/wp2d-held-arm-diag-2366677/report.json
+12ea724cfdb7e5b616f3283e3a154439f35628709d2262c51da8f5ce7f227022  runs/wp2d-held-arm-diag-2366677/steps.txt
+b74f21765adad72daed0b838ddf7ab5ec71f56ab4fada3fd4e094bb7f649f187  runs/wp2e-held-x86-control-2366887/report.json
+72f2ac5c1d4638351bb0254e6ef062828023587ca05918717d8d7895b37bbbbc  runs/wp2e-held-x86-control-2366887/steps.txt
+47a6a38be439cade4e5a0d6863bdc02970dc13d7cd0ff839839f352dafee857b  src/rattle/antt/mathlib/tools/check.py
+50ffd65ca40ba12c8fc3507b5301b7f06db4d693d3e6140614f9fb8b4622940c  scripts/wp3a-mathlib-src.sbatch
+ecd8e77134d003c2c7b75668f2483194d7096f9cca8f9d637770327c4c2d0509  scripts/wp2d-held-arm-diag.sbatch
+1d15d1ebe2d9d6998542e92e8ba12429c02e62e436653523154611784362b856  scripts/wp2e-held-x86-control.sbatch
+9a2551711e2c0da12ce848215d4671af11ad4039657cc058481a1c12583856d5  scripts/wp2f-held-arm-py312.sbatch
+# rattle src HEAD 3237c1496bb7566637d2bacf51c67d8c984d4e56
+# ARM self-import line: 203:from proof.Support.Init.Prelude use AndOp-mk, AndThen-mk, Applicative-mk, Array-cases_on, Array-rec, BEq-mk, Bind-mk
+29c7e7a1e89318f331bde1a1060a0349f8e113d1d8c4ceaedb736a6385b94b5b  README.txt
+18a07e21e780fc4594f9fcaea956f8d5704ae41475d9d5fe5c69babc8d468a96  issue-draft.md
