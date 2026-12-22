@@ -1,0 +1,23 @@
+name: hbs pixel sweep
+on: { push: { paths: ["hbs-sweep/**", ".github/workflows/hbs-sweep.yml"] }, workflow_dispatch: }
+permissions: { contents: read }
+jobs:
+  sweep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: inputs (Fede's image at invinoveritas@0a4d8bed; library pinned)
+        working-directory: hbs-sweep
+        run: |
+          curl -sSfL -o original.jpg https://raw.githubusercontent.com/babyblueviper1/invinoveritas/0a4d8bed16f5a9bae325df0f86ef9a0465e0865a/examples/media-embed-hbs-20261222/original.jpg
+          sha256sum original.jpg; git hash-object original.jpg   # expect blob 80de56d4…
+          npm i --ignore-scripts --no-audit --no-fund @tunnckocore/hbs@0.5.1 sharp > /dev/null 2>&1; npm ls @tunnckocore/hbs sharp | tail -3
+      - name: sweep
+        working-directory: hbs-sweep
+        run: node sweep.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with: { name: hbs-sweep, path: "hbs-sweep/sweep.json\nhbs-sweep/sweep.md" }
