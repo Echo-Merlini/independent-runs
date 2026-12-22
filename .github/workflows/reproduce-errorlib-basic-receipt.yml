@@ -1,0 +1,55 @@
+# Reproduce Errorlib's smallest ProofReceipt (Basic.lean, sha256 bb0ceab4…acb1) on two machines with the Lean release
+# the receipt names (4.37.1, commit 6be762c4), then test what its checks can and cannot catch. Throwaway GitHub-hosted
+# VMs, no secrets, read-only token: third-party code never runs on our machines.
+name: reproduce-errorlib-basic-receipt
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            asset: lean-4.37.1-linux.tar.zst
+            digest: dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1
+          - runner: ubuntu-24.04-arm
+            asset: lean-4.37.1-linux_aarch64.tar.zst
+            digest: 58a922df91f3ffb084639f0cacc2cf370716c520a41d26c2a4da7e22fc31078f
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    env:
+      RUN: runs/2026-12-20-errorlib-basic-receipt-reproduction
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Lean 4.37.1 from the official release, checked against GitHub's published asset digest
+        run: |
+          curl -fsSL -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.37.1/${{ matrix.asset }}
+          echo "${{ matrix.digest }}  lean.tar.zst" | sha256sum -c -
+          mkdir lean && tar --zstd -xf lean.tar.zst -C lean --strip-components=1
+          echo "$PWD/lean/bin" >> $GITHUB_PATH
+      - name: The receipt's pins hold (file hash, checker commit)
+        run: |
+          test "$(sha256sum < $RUN/inputs/Basic.lean | cut -d' ' -f1)" = bb0ceab45fd860f4baad4690e730c66bb398068f7b18be2445e1f140fd29acb1
+          test "$(lean --githash)" = 6be762c4573d467cf3159beda61a8e74cc269a36
+          echo "pins OK"
+      - name: Reproduce, audit every declaration, run the controls
+        run: bash $RUN/check.sh $RUN/inputs out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: errorlib-basic-${{ matrix.runner }}
+          path: out
+  compare:
+    needs: reproduce
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+      - name: x86-64 vs ARM64
+        run: |
+          for a in errorlib-basic-ubuntu-24.04 errorlib-basic-ubuntu-24.04-arm; do echo "$a olean $(sha256sum < $a/Basic.olean | cut -d' ' -f1)"; done
+          cmp errorlib-basic-ubuntu-24.04/Basic.olean errorlib-basic-ubuntu-24.04-arm/Basic.olean && echo "olean byte-identical across machines" || echo "olean DIFFERS across machines"
+          diff <(grep -v -E '^(lean |uname)' errorlib-basic-ubuntu-24.04/summary.txt | grep -v 'olean sha256') <(grep -v -E '^(lean |uname)' errorlib-basic-ubuntu-24.04-arm/summary.txt | grep -v 'olean sha256') && echo "summaries agree (apart from binary, arch)"

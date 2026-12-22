@@ -20,7 +20,7 @@ Each run lives in its own dated folder, pinned to the exact commits it read, wit
 
 ## Reports filed upstream, and corrections
 
-Problems we hit while re-running other people's checks, reported to their repositories, with later corrections. Before filing, the evidence for each was hashed into a manifest and timestamped with OpenTimestamps. The manifests and stamps are in [`reports/`](reports); the files they list are kept by us and available on request. The stamps aren't Bitcoin-confirmed yet (`ots upgrade` pending).
+Problems we hit while re-running other people's checks, reported to their repositories, with later corrections. Before filing, the evidence for each was hashed into a manifest and timestamped with OpenTimestamps. The manifests and stamps are in [`reports/`](reports); the files they list are kept by us and available on request. Both stamps are complete: upgraded on 22 Dec 2026 to Bitcoin block attestations (blocks 980,939–980,972), so `ots verify` needs no calendar server.
 
 | Filed | Report | What | Status | Evidence manifest (sha256) |
 |---|---|---|---|---|

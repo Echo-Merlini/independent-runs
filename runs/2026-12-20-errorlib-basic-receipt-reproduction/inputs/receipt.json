@@ -1,0 +1,32 @@
+{
+  "receipt_version": "0.1-draft",
+  "date": "2026-12-18",
+  "artifact": {
+    "path": "workspace/errorlib/Errorlib/Basic.lean",
+    "bytes": 3508,
+    "sha256_of_file_bytes": "bb0ceab45fd860f4baad4690e730c66bb398068f7b18be2445e1f140fd29acb1"
+  },
+  "checker": {
+    "name": "lean",
+    "version": "4.37.1",
+    "commit": "6be762c4573d467cf3159beda61a8e74cc269a36",
+    "command": "~/.elan/bin/lean workspace/errorlib/Errorlib/Basic.lean",
+    "exit_code": 0
+  },
+  "imports": [],
+  "theorems": [
+    "Errorlib.drift_compose_le",
+    "Errorlib.reauthenticate_drift_le",
+    "Errorlib.Error.reauthenticate_drift",
+    "Errorlib.Error.reauthenticate_drift_le"
+  ],
+  "axiom_audit": {
+    "command": "lean on temp copy + #print axioms for drift_compose_le, Error.reauthenticate_drift_le, Repair.comp",
+    "result": "none of the three depends on any axioms",
+    "exit_code": 0
+  },
+  "sorry_debt": [],
+  "verdict": "accept",
+  "hash_profile": "sha256 over exact file bytes; statement-level canonical hash not yet defined (named gap)",
+  "timing_note": "this run 13.26s wall under load vs 1.28-1.77s earlier same day; variance itself is evidence startup/scheduling dominates, not proof size"
+}
