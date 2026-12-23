@@ -7,7 +7,7 @@
 - This checks that the declarations Lean built are accepted by two kernels other than Lean's own. It says nothing about whether the statements capture the intended payment semantics, and nothing about the JS evaluator, adapters, signatures or real provider data (Pavlo's README lists what is outside his proof).
 - nanoda reports a rejection as a panic in its type checker. It does not name the declaration; con-leche does.
 - The axiom list covers every exported declaration (all five modules, CRRG core included), not only Pavlo's theorems.
-- Pavlo's three `.fail` controls stop at elaboration, so they never reach a kernel. The planted theorem below is the kernel-level counterpart of his MissingPage control.
+- Pavlo's three `.fail` controls stop at elaboration, so they never reach a kernel; they are checked by his own replay, re-run below. The planted theorem is the kernel-level counterpart of his MissingPage control.
 - One x86_64 run in Docker (ubuntu:24.04), not repeated on aarch64.
 
 ## Inputs (not republished here)
@@ -34,6 +34,14 @@ Selftest of the tool on Lean 4.30.0: 6 of 6 (`selftest-lean-4.30.0.log`). The ex
 Before the project, each kernel rejected the planted fault and accepted the correct control in both runs; otherwise its verdict would be UNVERIFIABLE. Axioms over the whole export: `propext`, `Quot.sound`.
 
 So the lower bound and the unresolved exact total on incomplete coverage hold under two independent kernels, and an exact claim on incomplete coverage is refused even when Lean's own kernel check is skipped.
+
+## Pavlo's own replay, re-run
+
+[`bundle-replay/`](bundle-replay): the bundle's `replay.py`, unchanged, in ubuntu:24.04 with Python 3.12.3, Node 22.15.0 (official linux-x64 archive, sha256 checked against nodejs.org's SHASUMS256.txt) and Lean 4.30.0. It checks the bundle and upstream pins, regenerates `Cases.lean` from the JS fixtures and compares the bytes, compiles each module, checks every axiom report, and requires the expected error from each of the three `.fail` controls.
+
+Result: `PASS | 12 projected outputs | 6 restores | 3 rejected controls`. The log matches Pavlo's recorded Windows log line for line (including the `Cases.lean` sha256 `7c87611a…2cd1` and every axiom report), apart from the platform and Python's patch version (his 3.12.10).
+
+One environment note: the first run stopped at `lean --version`, because elan installs Lean on first use and writes that to stderr, which `replay.py` treats as a failure. Lean was installed first and `LEAN_BIN` set, as the bundle's README suggests.
 
 ## Re-run
 

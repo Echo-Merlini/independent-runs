@@ -1,5 +1,5 @@
 eb997f48b5029dbfa42634085a184af389a066789f261ecb27847909cb1eee3f  ./Planted.lean
-56a35e72ccd8d82631575df6ddfb381b5e34f6174d548f01c0bd3708698c1c83  ./README.md
+35bc4c0092124dadcee6f4a9f3de5990f658e081f48988ea2027655345a97000  ./README.md
 39620f36a9b275206ef1f03d3ee0cefd28f012e6cf1cd3a4abe224c496e0c00c  ./as-published/axioms.txt
 1bcc0477497ab60808e7058160ae6e3f11391716b98b60ee65eaa68e05453826  ./as-published/control-con-leche-fault.log
 cf47d8b7cf16867c5b5f811d450bca1de51bc027cd2b3c867142e98b8305f5c4  ./as-published/control-con-leche-good.log
@@ -19,6 +19,8 @@ c6088944fa9453a2aa3857dc81847387ad76451695916eb04e9cac8395217646  ./as-published
 43b35d2955847399e44fa14db1ca4343afa68c084b0485550f541f78703ad75e  ./as-published/summary.json
 4d495c878ce38daf966adf9c0d19150745588fb9a85f4e6c836253408ea16996  ./as-published/targets-build.log
 7b3f83bce1c74e70bf6b083b8d2f0073b967ba435199c1aac3dd12655eae979a  ./as-published/targets.txt
+cc320a93a173b17d99b1e374975140e9b52d62b8e2900a810d72074eb12d92e8  ./bundle-replay/replay.log
+50ba54bcf02e4444d70a88e5d78fd0121af03f04ee10c545a3e80dbaa03ab07e  ./bundle-replay/run.sh
 dac37d30a98e0e582bd8d42f9ba8a3d82f68d0beacaceb65ba541b4ee3c7b768  ./lakefile.lean
 39620f36a9b275206ef1f03d3ee0cefd28f012e6cf1cd3a4abe224c496e0c00c  ./planted/axioms.txt
 1bcc0477497ab60808e7058160ae6e3f11391716b98b60ee65eaa68e05453826  ./planted/control-con-leche-fault.log
