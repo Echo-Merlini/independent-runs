@@ -1,0 +1,13 @@
+warning: could not canonicalize path: '/root/.elan/toolchains'
+info: downloading https://releases.lean-lang.org/lean4/v4.30.0/lean-4.30.0-linux.tar.zst
+info: installing /root/.elan/toolchains/leanprover--lean4---v4.30.0
+Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+info: demo: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+SELFTEST OK   clean project: each kernel verified-good
+SELFTEST OK   unchecked theorem: each kernel verified-bad
+SELFTEST OK   the rejected declaration is named in errors.txt
+SELFTEST OK   a kernel that would accept everything is refused by its controls
+SELFTEST OK   a kernel that would reject everything is refused by its controls
+SELFTEST OK   a stop in a reused folder replaces the old summary
+selftest: 6 ok, 0 failed

@@ -1,0 +1,28 @@
+  ℹ [4/7] Replayed ReceiptBounds
+  info: ReceiptBounds.lean:98:0: 'ReceiptOS.proposalHasThreeLeaves' does not depend on any axioms
+  info: ReceiptBounds.lean:99:0: 'ReceiptOS.combine' depends on axioms: [propext]
+  info: ReceiptBounds.lean:100:0: 'ReceiptOS.certifiedHasTwoLeaves' depends on axioms: [propext]
+  info: ReceiptBounds.lean:101:0: 'ReceiptOS.bridgeAndRemainingLeaves' depends on axioms: [propext]
+  info: ReceiptBounds.lean:102:0: 'ReceiptOS.closeUsingBoth' depends on axioms: [propext]
+  info: ReceiptBounds.lean:103:0: 'ReceiptOS.lowerSurvives' does not depend on any axioms
+  info: ReceiptBounds.lean:104:0: 'ReceiptOS.exactIffNoExtra' depends on axioms: [propext]
+  info: ReceiptBounds.lean:105:0: 'ReceiptOS.noLowerOnlyEdge' does not depend on any axioms
+  info: ReceiptBounds.lean:106:0: 'ReceiptOS.escapeRetainsExact' depends on axioms: [propext]
+  info: ReceiptBounds.lean:107:0: 'ReceiptOS.twoCharges' depends on axioms: [propext]
+  ℹ [5/7] Replayed Fixtures
+  info: Fixtures.lean:42:0: 'ReceiptOS.Fixtures.exactReportIff' depends on axioms: [propext]
+  info: Fixtures.lean:43:0: 'ReceiptOS.Fixtures.reportedSound' depends on axioms: [propext]
+  ℹ [6/7] Replayed Cases
+  info: Cases.lean:7:0: 'ReceiptOS.Fixtures.check_stripe_aa_full' does not depend on any axioms
+  info: Cases.lean:11:0: 'ReceiptOS.Fixtures.check_stripe_aa_partial' does not depend on any axioms
+  info: Cases.lean:15:0: 'ReceiptOS.Fixtures.check_stripe_ab_full' does not depend on any axioms
+  info: Cases.lean:19:0: 'ReceiptOS.Fixtures.check_stripe_ab_partial' does not depend on any axioms
+  info: Cases.lean:23:0: 'ReceiptOS.Fixtures.check_x402_aa_full' does not depend on any axioms
+  info: Cases.lean:27:0: 'ReceiptOS.Fixtures.check_x402_aa_partial' does not depend on any axioms
+  info: Cases.lean:31:0: 'ReceiptOS.Fixtures.check_x402_ab_full' does not depend on any axioms
+  info: Cases.lean:35:0: 'ReceiptOS.Fixtures.check_x402_ab_partial' does not depend on any axioms
+  info: Cases.lean:39:0: 'ReceiptOS.Fixtures.check_mpp_aa_full' does not depend on any axioms
+  info: Cases.lean:43:0: 'ReceiptOS.Fixtures.check_mpp_aa_partial' does not depend on any axioms
+  info: Cases.lean:47:0: 'ReceiptOS.Fixtures.check_mpp_ab_full' does not depend on any axioms
+  info: Cases.lean:51:0: 'ReceiptOS.Fixtures.check_mpp_ab_partial' does not depend on any axioms
+  All targets up-to-date (7 jobs).

@@ -1,0 +1,3 @@
+{"tool":"recompute-kit/bin/lean-kernel-crosscheck","kernels":{"nanoda":{"verdict":"verified-good","outcome":"accepted","seconds":1,"exit":"0","not_used_because":""},"con-leche":{"verdict":"verified-good","outcome":"accepted","seconds":1,"exit":"0","not_used_because":""}},"modules":5,
+ "export_sha256":"872cf6e4cf9d080b6c8d9d1adc4d44a5629759176f46c98e162f8157fb6fc7eb","export_bytes":6116182,"axioms":["Quot.sound", "propext"],"budget_s":3600,"seconds":4,
+ "targets_sha256":"7b3f83bce1c74e70bf6b083b8d2f0073b967ba435199c1aac3dd12655eae979a","results_sha256":"ff146d81b670ea46ec18b8833e9163edc072248c3dd09fdcd9e30e60a719a2d3","identity_sha256":"ad3af0c31f25d4aa63edfdeadc3c5787cc8bad50e52b0600442bfc0edb83a9d9"}

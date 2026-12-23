@@ -1,0 +1,2 @@
+nanoda:  thread 'main' (2869) panicked at src/tc.rs:955:71: assertion failed: self.def_eq(u, v) note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace 
+con-leche: con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul con-leche: invalid: type mismatch in theorem ReceiptOS.Fixtures.planted_exact_on_partial [at theorem ReceiptOS.Fixtures.planted_exact_on_partial, fold position 1839] (--verified) t=1.4s 

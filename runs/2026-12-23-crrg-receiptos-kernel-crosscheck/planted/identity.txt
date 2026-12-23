@@ -1,0 +1,8 @@
+lean: Lean (version 4.30.0, x86_64-unknown-linux-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+project: no commit status-lines 0
+release: /rel (Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release))
+exporter source LeanExport/Basic.lean sha256 2e839d4ac1ef1992cfe09c489a97928ad8f8eaea3925bc76b511c6bf85e1b8aa; Export.lean sha256 4e72a5fe3b21baf392808525f8d1afd68db82c8f1e886c6ac55fb50eaf3ba784
+kernel nanoda: /rel/bin/nanoda_bin sha256 cbf13950fc4a48f635a0beceeb5ed32dd82568b870cfd081b6391c1f2cf02ba5
+kernel con-leche: /rel/bin/con-leche sha256 23a32522ea2c79f4ec8b48916272b37a423bda171e57cd83cfcf142eec50e621
+budget 3600s threads 4
+exporter: built with the project's Lean, sha256 4a4433fc38a26d9d90035a4b68083773ed85130a3943d0cab4153772eacdc662
