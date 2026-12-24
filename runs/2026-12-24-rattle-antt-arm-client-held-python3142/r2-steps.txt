@@ -1,0 +1,9 @@
+2026-12-23T22:06:19Z job 2368782 host cna0051.deucalion.macc.fccn.pt arch aarch64
+              total        used        free      shared  buff/cache   available
+Mem:             31           2          28           0           0          28
+2026-12-23T22:14:28Z staged 7.5G; builds present: 0 (0 expected)
+2026-12-23T22:14:31Z python 3.12.3 fork; cc gcc (GCC) 15.2.0
+2026-12-24T04:44:03Z grh-lean + Mathlib from source: exit 0 (9834 jobs, 6:29:32, peak 12.4 GiB) (x86 WP1d: 9,834 jobs)
+2026-12-24T08:09:33Z target client exit 0, 3:25:29, peak RSS 23.8 GiB, last: PASSED: 57964 of 57964 declarations; each kernel checked 1086413 items. The axioms and statements, with all that they mention, are in /tmp/r2-2368782/work-client/statements
+2026-12-24T08:09:34Z client roots: 582526 lines, sha256 0aad476f7afdd4c4 (x86 WP1d 0aad476f7afdd4c4)
+2026-12-24T08:09:34Z R2 done (x86 WP1d: client PASSED 57,964, each kernel 1,086,413 items)
