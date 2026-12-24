@@ -1,0 +1,8 @@
+2026-12-24T13:50:47Z job 2371733 host cna0001.deucalion.macc.fccn.pt kernel 4.18.0-348.23.1.el8_5.aarch64
+2026-12-24T13:50:55Z lhf main: c910b26433505145f9fd93cf2fc2fd40a5d3aa49 status 0
+2026-12-24T13:50:55Z patch exit 0; 70841b851ec0b968
+2026-12-24T13:50:57Z unpatched build exit 0
+2026-12-24T13:50:57Z unpatched (DZE): exit 4, stdout '', stderr 'a64float-hw: fatal: unexpected SIGFPE (not a floating-point trap code); no reply can be trusted '
+2026-12-24T13:50:59Z lhf build exit 0
+2026-12-24T13:50:59Z lhf (DZE): exit 0, stdout 'U traps fdiv_s ', stderr 'a64float-hw: notice: FPCR trap enables stick, but a trapped exception arrives with si_code FPE_FLTUNK (the kernel names no cause: ESR_ELx.TFV is 0, where AArch64.FPTrappedException sets it to 1 for a scalar instruction); trapped-exception requests are reported as unsupported (U traps) '
+2026-12-24T13:50:59Z control done

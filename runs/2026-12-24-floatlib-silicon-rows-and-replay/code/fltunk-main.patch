@@ -1,0 +1,74 @@
+diff --git a/tests/hw/a64/driver.c b/tests/hw/a64/driver.c
+index df5b830..292e4e6 100644
+--- a/tests/hw/a64/driver.c
++++ b/tests/hw/a64/driver.c
+@@ -50,6 +50,14 @@
+ #include <ucontext.h>
+ #include <unistd.h>
+ 
++/* Linux delivers FPE_FLTUNK (14, include/uapi/asm-generic/siginfo.h) for a trapped
++ * floating-point exception whose cause the kernel cannot tell; on A64FX under kernel
++ * 4.18.0-348.el8_5 every trap arrives this way. Older C libraries (glibc 2.28, as in
++ * RHEL/Rocky 8) do not define the name, and without it is_fp_trap_code rejects a genuine trap. */
++#ifndef FPE_FLTUNK
++#define FPE_FLTUNK 14
++#endif
++
+ #if !defined(__aarch64__)
+ #error "tests/hw/a64 is the AArch64 driver; build tests/hw for x86-64"
+ #endif
+@@ -173,6 +181,8 @@ static unsigned long hwcap, hwcap2;
+ static int have_fp16, have_bf16, have_afp, have_frintts;
+ static int run_cpu = -1;    /* the CPU this process is pinned to */
+ static uint32_t trap_mask;  /* trap enable bits that stick when written */
++static int traps_no_cause;   /* enables stick, but a trap arrives as FPE_FLTUNK: see
++                                probe_trap_cause */
+ 
+ static int feat_ok(enum feat f) {
+   /* FEAT_FP: checked at startup */
+@@ -295,7 +305,13 @@ static void startup_notices(void) {
+   if (!have_frintts)
+     fprintf(stderr, "a64float-hw: notice: FEAT_FRINTTS absent (no HWCAP2_FRINT); skipping "
+                     "frint32z, frint32x, frint64z and frint64x\n");
+-  if (!trap_mask)
++  if (traps_no_cause)
++    fprintf(stderr, "a64float-hw: notice: FPCR trap enables stick, but a trapped exception "
++                    "arrives with si_code FPE_FLTUNK (the kernel names no cause: ESR_ELx.TFV "
++                    "is 0, where AArch64.FPTrappedException sets it to 1 for a scalar "
++                    "instruction); trapped-exception requests are reported as unsupported "
++                    "(U traps)\n");
++  else if (!trap_mask)
+     fprintf(stderr, "a64float-hw: notice: floating-point trapping unsupported (no FPCR trap "
+                     "enable bit sticks); trapped-exception requests are reported as "
+                     "unsupported (U traps)\n");
+@@ -470,6 +486,21 @@ static const struct entry *lookup(const char *name) {
+   return NULL;
+ }
+ 
++/* A scalar instruction's trap names its exception (AArch64.FPTrappedException:
++ * TFV = 1, and Linux then gives FPE_FLTDIV and the like).  Some machines take the
++ * trap but leave TFV at 0, and Linux reports FPE_FLTUNK, so the cause a trapped
++ * request reports could not be checked; seen on A64FX (MIDR 461f0010, kernel
++ * 4.18.0-348.el8_5).  One divide-by-zero trap decides: on such a machine every
++ * trapped-exception request is reported as unsupported, as on a machine where no
++ * trap enable sticks, so it is counted as not covered rather than as a mismatch. */
++static int probe_trap_cause(void) {
++  if (!(trap_mask & FPCR_DZE)) return 0;
++  const struct entry *e = lookup("fdiv_s");
++  if (!e) return 0;
++  struct outcome o = execute(e, FPCR_DZE, 0x3f800000, 0, 0, 0, DEFAULT_PRE);
++  return o.st == ST_FAULT && o.code == FPE_FLTUNK;
++}
++
+ /* ---- exhaustive sweep (binary output) ---- */
+ 
+ static unsigned char sweep_buf[16 * 4096];
+@@ -795,6 +826,8 @@ int main(int argc, char **argv) {
+   sigaddset(&un, SIGFPE);
+   if (sigprocmask(SIG_UNBLOCK, &un, NULL) != 0) fatal("sigprocmask(SIG_UNBLOCK, SIGFPE)");
+   trap_mask = probe_traps();
++  traps_no_cause = probe_trap_cause();
++  if (traps_no_cause) trap_mask = 0;
+   startup_notices();
+ 
+   if (argc > 1) {
