@@ -1,0 +1,8 @@
+3.14.2 default forkserver parent ['argv_probe.py', '--marker', 'xyz']
+  fork       worker argv at import: ['argv_probe.py', '--marker', 'xyz']  SAME
+  spawn      worker argv at import: ['/tmp/r1-2368781/argv_probe.py', '--marker', 'xyz']  DIFFERENT
+  forkserver worker argv at import: ['/tmp/r1-2368781/argv_probe.py']  DIFFERENT
+3.14.11 default forkserver parent ['argv_probe.py', '--marker', 'xyz']
+  fork       worker argv at import: ['argv_probe.py', '--marker', 'xyz']  SAME
+  spawn      worker argv at import: ['/tmp/r1-2368781/argv_probe.py', '--marker', 'xyz']  DIFFERENT
+  forkserver worker argv at import: ['/tmp/r1-2368781/argv_probe.py', '--marker', 'xyz']  DIFFERENT

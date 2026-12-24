@@ -1,0 +1,28 @@
+2026-12-23T22:06:19Z job 2368781 host cna0088.deucalion.macc.fccn.pt arch aarch64
+              total        used        free      shared  buff/cache   available
+Mem:             31           2          28           0           0          28
+2026-12-23T22:06:19Z pythons: cpython-3.14.11-linux-aarch64-gnu ed085932868fc025 cpython-3.14.2-linux-aarch64-gnu c876782960327600 ; fix diff sha256 9176fa015a75084a
+2026-12-23T22:06:25Z argv probe:
+3.14.2 default forkserver parent ['argv_probe.py', '--marker', 'xyz']
+  fork       worker argv at import: ['argv_probe.py', '--marker', 'xyz']  SAME
+  spawn      worker argv at import: ['/tmp/r1-2368781/argv_probe.py', '--marker', 'xyz']  DIFFERENT
+  forkserver worker argv at import: ['/tmp/r1-2368781/argv_probe.py']  DIFFERENT
+3.14.11 default forkserver parent ['argv_probe.py', '--marker', 'xyz']
+  fork       worker argv at import: ['argv_probe.py', '--marker', 'xyz']  SAME
+  spawn      worker argv at import: ['/tmp/r1-2368781/argv_probe.py', '--marker', 'xyz']  DIFFERENT
+  forkserver worker argv at import: ['/tmp/r1-2368781/argv_probe.py', '--marker', 'xyz']  DIFFERENT
+2026-12-24T02:16:05Z Mathlib from source: exit 0 (9031 jobs, 4:06:03, peak 3.7 GiB)
+2026-12-24T02:16:07Z compiled files: 36124, list sha256 1c7c29859c2a0275 (WP2g, LC_ALL=C: compare)
+2026-12-24T02:20:30Z a-py3142-unpatched: check.py sha256 47a6a38be439cade, patched=no, python 3.14.2 forkserver
+2026-12-24T04:49:17Z a-py3142-unpatched: held exit 3, 2:28:46, peak RSS 23.9 GiB, last: FAILED: antt refused something outside the translated modules, or reached a limit
+2026-12-24T04:49:17Z a-py3142-unpatched: roots 582526 lines, sha256 0aad476f7afdd4c4 (theirs 0aad476f7afdd4c4)
+2026-12-24T04:50:30Z a-py3142-unpatched: self-imports in the tree: 4830
+2026-12-24T04:59:52Z b-py3142-fix1554: check.py sha256 bdb5b7109857da41, patched=yes, python 3.14.2 forkserver
+2026-12-24T08:42:35Z b-py3142-fix1554: held exit 0, 3:42:43, peak RSS 23.9 GiB, last: PASSED: 562741 of 562741 declarations; each kernel checked 2923024 items. The axioms and statements, with all that they mention, are in /tmp/r1-2368781/work-b-py3142-fix1554/statements
+2026-12-24T08:42:35Z b-py3142-fix1554: roots 582526 lines, sha256 0aad476f7afdd4c4 (theirs 0aad476f7afdd4c4)
+2026-12-24T08:43:29Z b-py3142-fix1554: self-imports in the tree: 0
+2026-12-24T08:55:15Z c-py31411-unpatched: check.py sha256 47a6a38be439cade, patched=no, python 3.14.11 forkserver
+2026-12-24T12:38:08Z c-py31411-unpatched: held exit 0, 3:42:52, peak RSS 23.6 GiB, last: PASSED: 562741 of 562741 declarations; each kernel checked 2923024 items. The axioms and statements, with all that they mention, are in /tmp/r1-2368781/work-c-py31411-unpatched/statements
+2026-12-24T12:38:08Z c-py31411-unpatched: roots 582526 lines, sha256 0aad476f7afdd4c4 (theirs 0aad476f7afdd4c4)
+2026-12-24T12:39:02Z c-py31411-unpatched: self-imports in the tree: 0
+2026-12-24T12:46:36Z R1 done
