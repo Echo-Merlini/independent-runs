@@ -1,0 +1,10 @@
+f563f22fd4c0b08921627a74915a1b9e7422285d
+status lines: 0
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+clang version 18.1.8
+128
+stack unlimited
+8b8b19d7f71678162640fc0b36de0bd57f6644fc279dd036e0cb5eb39f4c91d4  /projects/F202600071INOVIAVERTICECRIATIVO/lean-sphincs-replay/replay.sh
+e9f122e42827b375646dbf32f4558016b684871e00190d9c36b95cf1b6866f7c  /projects/F202600071INOVIAVERTICECRIATIVO/lean-sphincs-replay/ReplayFixture.lean
+718c59abfd093f765ee28bba2d8b7352ce83a00744238f00d03d4fd40dd5debc  /projects/F202600071INOVIAVERTICECRIATIVO/lean-sphincs-replay/KernelReplay.lean
+deps on pin: 13 / 13

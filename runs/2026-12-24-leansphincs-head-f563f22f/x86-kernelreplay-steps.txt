@@ -1,0 +1,16 @@
+2026-12-24T10:40:19Z job 2371048 host cnx002.deucalion.macc.fccn.pt
+2026-12-24T10:47:19Z staged 16G
+2026-12-24T10:47:21Z modules: Proof.Certificates.H30 Proof.Certificates.H30.B20 Proof.Certificates.H30.B30 Proof.Quantum.Sponge.Oracle Proof.Quantum.Sponge.Oracle.Hardwired Proof.Quantum.Sponge.Reads 
+2026-12-24T10:48:42Z build exit 0 (266 modules built)
+2026-12-24T10:48:48Z kernel-replay tool build exit 0
+2026-12-24T10:48:51Z negative control: exit 1 (must be 1): error: ReplayFixture: while replaying declaration 'ReplayFixture.unchecked': (kernel) declaration type mismatch, 'ReplayFixture.unchecked' has type   True but it is expected to have type   False 
+2026-12-24T10:48:52Z Proof.Certificates.H30.B20.UCheck accepted in 1 s
+2026-12-24T10:48:52Z Proof.Certificates.H30.B20.HeavyCoverData accepted in 0 s
+2026-12-24T10:48:53Z Proof.Quantum.Sponge.Oracle.Hardwired.Mixed accepted in 1 s
+2026-12-24T10:48:54Z Proof.Certificates.H30 accepted in 1 s
+2026-12-24T10:48:54Z Proof.Certificates.H30.B20 accepted in 0 s
+2026-12-24T10:48:55Z Proof.Certificates.H30.B30 accepted in 1 s
+2026-12-24T10:48:56Z Proof.Quantum.Sponge.Oracle accepted in 1 s
+2026-12-24T10:48:57Z Proof.Quantum.Sponge.Oracle.Hardwired accepted in 1 s
+2026-12-24T10:48:58Z Proof.Quantum.Sponge.Reads accepted in 1 s
+2026-12-24T10:48:58Z status lines after: 0

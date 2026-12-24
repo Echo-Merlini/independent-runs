@@ -1,0 +1,29 @@
+2026-12-24T11:19:08Z job 2371217 host cnx359.deucalion.macc.fccn.pt arch x86_64 cpu  AMD EPYC 7742 64-Core Processor
+de2c7dea48fe4266ece6830d780ab42d707de3686502903038f88bfadf3625b0  /projects/F202600071INOVIAVERTICECRIATIVO/floatlib-replay/rowdump/RowDump.lean
+7f13febada9d1dcfbf193c7f98b46d44930335b5c35cbdfd2b8bbf402909ee9a  /projects/F202600071INOVIAVERTICECRIATIVO/floatlib-replay/rowdump/join.py
+2026-12-24T11:23:42Z staged 15G; restored packages: LeanSearchClient Qq aesop batteries importGraph mathlib plausible proofwidgets 
+2026-12-24T11:23:49Z S1-reuse-check exit 0 in 0 min, peak RSS 0.8 GiB
+2026-12-24T11:23:49Z S1: built 0 (want 0)
+2026-12-24T11:24:33Z S2-hwf-build exit 0 in 0 min, peak RSS 1.7 GiB
+2026-12-24T11:25:53Z S3-rowdump-build exit 0 in 1 min, peak RSS 1.7 GiB
+2026-12-24T11:25:54Z lhf copy: 1863eea3c374c027fd20a667f13ca93f633c9198 0 
+2026-12-24T11:27:44Z H1-hw-tests-ci exit 0 in 1 min, peak RSS 5.8 GiB
+2026-12-24T11:28:18Z H1-x87-hw-tests-ci exit 0 in 0 min, peak RSS 2.0 GiB
+cpu: C AuthenticAMD fma=1 AMD EPYC 7742 64-Core Processor
+model=kat fault=none seed=1 n=0
+TOTAL checked=42 skipped=0 failures=0 errors=0
+TOTAL checked=235169468 failures=0 errors=0
+x87 sweep self-test: extra-byte reported as an infrastructure error (status 3)
+x87 sweep self-test: short-read reported as an infrastructure error (status 3)
+2026-12-24T11:28:18Z R0-driver-build exit 0 in 0 min, peak RSS 0.1 GiB
+2026-12-24T11:28:18Z driver: C AuthenticAMD fma=1 AMD EPYC 7742 64-Core Processor                
+2026-12-24T11:29:00Z R1 binary32 rows: 2463894 in 41 s, CallAgrees=0: 0
+2026-12-24T11:29:13Z R1-join-binary32 exit 0 in 0 min, peak RSS 1.0 GiB
+2026-12-24T11:29:13Z R1 binary32: {"rows": 2463894, "native": 1095064, "not_executable": {"mode-not-in-hardware": 273766, "other-arch-or-format": 1095064}, "not_covered": 0, "errors": 0, "strict_lhf": 1087624, "strict_fl": 1077648, "agrees_lean": 2463894, "nan_payload_only_lhf": 7440, "nan_payload_only_fl": 17288, "mismatch_lhf": 0, "mismatch_fl": 128}
+2026-12-24T11:30:58Z R1 binary64 rows: 2463894 in 100 s, CallAgrees=0: 0
+2026-12-24T11:31:11Z R1-join-binary64 exit 0 in 0 min, peak RSS 1.1 GiB
+2026-12-24T11:31:11Z R1 binary64: {"rows": 2463894, "native": 1095064, "not_executable": {"mode-not-in-hardware": 273766, "other-arch-or-format": 1095064}, "not_covered": 0, "errors": 0, "strict_lhf": 1087624, "strict_fl": 1077708, "agrees_lean": 2463894, "nan_payload_only_lhf": 7440, "nan_payload_only_fl": 17228, "mismatch_lhf": 0, "mismatch_fl": 128}
+2026-12-24T11:32:04Z rows binary16 (no native column): 2463894, CallAgrees=0: 0
+2026-12-24T11:35:00Z rows x87 (no native column): 1368830, CallAgrees=0: 0
+2026-12-24T11:35:00Z status lines after: 2 (RowDump.lean + lakefile.lean expected)
+2026-12-24T11:35:00Z hw-x86 done

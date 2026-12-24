@@ -1,0 +1,10 @@
+2026-12-24T10:11:52Z job 2370979 host cnx427.deucalion.macc.fccn.pt arch x86_64
+              total        used        free      shared  buff/cache   available
+Mem:            251           3         248           0           0         247
+/dev/sda3       220G  5.0G  203G   3% /
+2026-12-24T10:18:35Z staged (exit 0) 11G; formal/.lake/build present: no (no expected)
+2026-12-24T10:18:39Z deps on pin: 13 / 13
+2026-12-24T10:28:50Z build exit 0 (1942 jobs, 10:11.73)
+2026-12-24T10:38:51Z replay exit 123: replaying 1623 modules, 32 at a time, budget 900 s; replayed 1617, rejected 6, over budget 0, crashed (not checked) 0
+2026-12-24T10:38:51Z status lines after: 0
+2026-12-24T10:38:51Z done

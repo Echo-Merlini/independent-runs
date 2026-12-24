@@ -1,0 +1,7 @@
+constants FPE_INTDIV=1 FPE_INTOVF=2 FPE_FLTDIV=3 FPE_FLTOVF=4 FPE_FLTUND=5 FPE_FLTRES=6 FPE_FLTINV=7 FPE_FLTSUB=8 SI_KERNEL=128 SI_USER=0
+IOE 0/0          enable 0x100: SIGFPE signo=8 si_code=14
+DZE 1/0          enable 0x200: SIGFPE signo=8 si_code=14
+OFE 3e38*10      enable 0x400: SIGFPE signo=8 si_code=14
+UFE 1e-30*1e-30  enable 0x800: SIGFPE signo=8 si_code=14
+IXE 1/3          enable 0x1000: SIGFPE signo=8 si_code=14
+IDE sub+1        enable 0x8000 readback 0x8000 sticks=1: no trap, result 3f800000 fpsr 0x10

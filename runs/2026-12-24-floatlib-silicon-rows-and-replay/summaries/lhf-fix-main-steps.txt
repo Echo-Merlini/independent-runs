@@ -1,0 +1,37 @@
+2026-12-24T13:06:57Z job 2371615 host cna0038.deucalion.macc.fccn.pt arch aarch64 kernel 4.18.0-348.23.1.el8_5.aarch64
+70841b851ec0b9687ed91513dee85a5719481445bc02d71a5f0506e625f3197c  /projects/F202600071INOVIAVERTICECRIATIVO/floatlib-replay/lhf-fix/fltunk-main.patch
+5ec0a51d1b8a01f7b7b9db9ff4e7bbfcf2fd56ec355b67a9430f42c3c00e2d12  /projects/F202600071INOVIAVERTICECRIATIVO/floatlib-replay/lhf-fix/driver.c.main
+2026-12-24T13:07:02Z lhf copy: c910b26433505145f9fd93cf2fc2fd40a5d3aa49 0 
+2026-12-24T13:07:02Z patch exit 0: 
+2026-12-24T13:07:03Z diff vs their commit:  tests/hw/a64/driver.c | 35 ++++++++++++++++++++++++++++++++++-  1 file changed, 34 insertions(+), 1 deletion(-) 
+2026-12-24T13:07:05Z control (unpatched, DZE): exit 127 (expect 4), stdout ''
+2026-12-24T13:07:07Z patched build exit 0
+2026-12-24T13:07:07Z patched (DZE): exit 127, stdout ''
+2026-12-24T14:20:25Z F1-a64-hw-tests-ci exit 0 in 73 min, peak RSS 1.1 GiB
+K SKIP 72 bfcvt tie to even (down): bfcvt fpcr=0 a=3f808000 b=0 c=0 fpsr_in=0 (no-bf16)
+K SKIP 73 bfcvt tie to even (up): bfcvt fpcr=0 a=3f818000 b=0 c=0 fpsr_in=0 (no-bf16)
+K SKIP 74 bfcvt sNaN: quieted, IOC: bfcvt fpcr=0 a=7f810000 b=0 c=0 fpsr_in=0 (no-bf16)
+== a64hwdiff --model ref --n 10000000 --envs default
+TOTAL checked=1530366156 skipped=0 uncovered=0 failures=0 errors=0 unexplained=0
+== a64hwdiff --model ref --n 200000 --envs rp,rm,rz
+TOTAL checked=92898468 skipped=0 uncovered=0 failures=0 errors=0 unexplained=0
+== a64hwdiff --model api --n 50000 --envs default,rp,rm,rz
+TOTAL checked=32064624 skipped=0 uncovered=0 failures=0 errors=0 unexplained=0
+== a64hwdiff --model spec --n 20000 --envs default,rp,rm,rz
+TOTAL checked=13704624 skipped=0 uncovered=0 failures=0 errors=0 unexplained=0
+== a64hwdiff --model host --n 200000
+TOTAL checked=3766736 skipped=27199420 uncovered=0 failures=0 errors=0 unexplained=0
+== a64hwdiff --model native --n 1000000
+TOTAL checked=28084938 skipped=125281218 uncovered=0 failures=0 errors=0 unexplained=0
+== a64hwdiff --model kat --no-corpus --n 0
+TOTAL checked=133 skipped=0 uncovered=4 failures=0 errors=0 unexplained=0
+== a64hwdiff --model ref --n 2000 --envs all
+TOTAL checked=43017984 skipped=0 uncovered=0 failures=0 errors=0 unexplained=0
+== a64hwdiff --model api --no-corpus --n 500 --envs all
+TOTAL checked=4896000 skipped=0 uncovered=0 failures=0 errors=0 unexplained=0
+== a64hwdiff --model spec --no-corpus --n 500 --envs all
+TOTAL checked=4896000 skipped=0 uncovered=0 failures=0 errors=0 unexplained=0
+TOTAL checked=941976 failures=0 errors=0 undetected=0
+SKIP a64hwdiff --envs traps: no FPCR trap enable sticks on this CPU (traps=0)
+2026-12-24T14:20:25Z self-check K PASS 82, K FAIL 0, K SKIP 3
+2026-12-24T14:20:25Z lhf-fix done

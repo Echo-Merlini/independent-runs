@@ -1,0 +1,30 @@
+2026-12-24T11:19:08Z job 2371218 host cna0040.deucalion.macc.fccn.pt arch aarch64
+              total        used        free      shared  buff/cache   available
+Mem:             31           2          28           0           0          28
+de2c7dea48fe4266ece6830d780ab42d707de3686502903038f88bfadf3625b0  /projects/F202600071INOVIAVERTICECRIATIVO/floatlib-replay/rowdump/RowDump.lean
+7f13febada9d1dcfbf193c7f98b46d44930335b5c35cbdfd2b8bbf402909ee9a  /projects/F202600071INOVIAVERTICECRIATIVO/floatlib-replay/rowdump/join.py
+2026-12-24T11:32:36Z copied 12G; 2369792 still PENDING
+2026-12-24T11:33:55Z S1-reuse-check exit 0 in 1 min, peak RSS 1.0 GiB
+2026-12-24T11:33:55Z S1: built 0 (want 0)
+2026-12-24T11:34:34Z S2-hwf-build exit 0 in 0 min, peak RSS 1.0 GiB
+2026-12-24T11:36:57Z S3-rowdump-build exit 0 in 2 min, peak RSS 2.5 GiB
+2026-12-24T11:36:58Z lhf copy: 1863eea3c374c027fd20a667f13ca93f633c9198 0 
+2026-12-24T11:37:00Z H1-a64-hw-tests-ci exit 4 in 0 min, peak RSS 0.0 GiB
+K PASS 71 ucvtf(2^32-1) to single = 2^32: ucvtf_w2s fpcr=0 a=ffffffff b=0 c=0 fpsr_in=0 -> R 4f800000 10
+K SKIP 72 bfcvt tie to even (down): bfcvt fpcr=0 a=3f808000 b=0 c=0 fpsr_in=0 (no-bf16)
+K SKIP 73 bfcvt tie to even (up): bfcvt fpcr=0 a=3f818000 b=0 c=0 fpsr_in=0 (no-bf16)
+K SKIP 74 bfcvt sNaN: quieted, IOC: bfcvt fpcr=0 a=7f810000 b=0 c=0 fpsr_in=0 (no-bf16)
+K PASSa64float-hw: fatal: unexpected SIGFPE (not a floating-point trap code); no reply can be trusted
+2026-12-24T11:37:02Z R0-driver-build exit 0 in 0 min, peak RSS 0.0 GiB
+2026-12-24T11:37:02Z driver: a64float-hw: cpu cpu=6 midr=461f0010 implementer=46 part=001 variant=1 revision=0 hwcap=415fe7 hwcap2=0 fp=1 fphp=1 asimdhp=1 bf16=0 afp=0 traps=9f00(IOE,DZE,OFE,UFE,IXE,IDE)
+2026-12-24T11:40:44Z R1 binary16 rows: 2463894 in 219 s, CallAgrees=0: 0
+2026-12-24T11:41:36Z R1-join-binary16 exit 0 in 0 min, peak RSS 0.9 GiB
+2026-12-24T11:41:36Z R1 binary16: {"rows": 2463894, "native": 1095064, "not_executable": {"other-arch-or-format": 1368830}, "not_covered": 0, "errors": 0, "strict_lhf": 1095064, "strict_fl": 1085972, "agrees_lean": 2463894, "nan_payload_only_lhf": 0, "nan_payload_only_fl": 8164, "mismatch_lhf": 0, "mismatch_fl": 928}
+2026-12-24T11:45:08Z R1 binary32 rows: 2463894 in 194 s, CallAgrees=0: 0
+2026-12-24T11:46:02Z R1-join-binary32 exit 0 in 0 min, peak RSS 1.0 GiB
+2026-12-24T11:46:02Z R1 binary32: {"rows": 2463894, "native": 1095064, "not_executable": {"other-arch-or-format": 1368830}, "not_covered": 0, "errors": 0, "strict_lhf": 1095064, "strict_fl": 1085932, "agrees_lean": 2463894, "nan_payload_only_lhf": 0, "nan_payload_only_fl": 8028, "mismatch_lhf": 0, "mismatch_fl": 1104}
+2026-12-24T11:54:50Z R1 binary64 rows: 2463894 in 508 s, CallAgrees=0: 0
+2026-12-24T11:55:46Z R1-join-binary64 exit 0 in 0 min, peak RSS 1.1 GiB
+2026-12-24T11:55:46Z R1 binary64: {"rows": 2463894, "native": 1095064, "not_executable": {"other-arch-or-format": 1368830}, "not_covered": 0, "errors": 0, "strict_lhf": 1095064, "strict_fl": 1085944, "agrees_lean": 2463894, "nan_payload_only_lhf": 0, "nan_payload_only_fl": 8016, "mismatch_lhf": 0, "mismatch_fl": 1104}
+2026-12-24T11:56:04Z status lines after: 2 (RowDump.lean + lakefile.lean expected)
+2026-12-24T11:56:04Z hw-arm done
